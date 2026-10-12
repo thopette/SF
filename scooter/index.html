@@ -274,13 +274,6 @@ body { font-family:var(--sans); background:var(--snow); color:var(--text); min-h
 .log-bilder .log-thumb{width:52px;height:52px;border-radius:8px;position:relative}
 .log-bilder .mer{position:absolute;inset:0;background:rgba(15,30,50,.55);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:8px}
 /* Scooterbilde i admin */
-.sb-status{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35}
-.sb-status[hidden]{display:none}
-.sb-status.laster{background:#EEF5FC;color:#1F4E79}
-.sb-status.ok{background:#E4F4E8;color:#1E5A2E}
-.sb-status.feil{background:#FDECEC;color:#8A1C12}
-.sb-status .bk-spin{border-color:rgba(31,78,121,.25);border-top-color:#1F4E79}
-.sb-fjern{background:none;border:0;color:var(--text2);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 0;margin-top:4px}
 /* ── KVITTERING ETTER LAGRET ØKT ── */
 .kvitt-bg { position:fixed; inset:0; z-index:400; background:rgba(240,246,252,0.92); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:18px; opacity:0; pointer-events:none; transition:opacity .2s ease; }
 .kvitt-bg.vis { opacity:1; pointer-events:auto; }
@@ -409,14 +402,9 @@ body { font-family:var(--sans); background:var(--snow); color:var(--text); min-h
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
   </button>
 
-  <!-- Admin-ikon (tannhjul) -->
-  <button onclick="visTab('admin')" title="Admin (sjåfører & scootere)" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-  </button>
-
   <div style="flex:1"></div>
   <span id="bk-pill" class="bk-pill" role="button" tabindex="0" hidden onclick="bkTogglePop(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bkTogglePop(event)}" style="margin-right:6px"></span>
-  <span class="topbar-version" id="topbar-version" onclick="toggleVersjonVisning()" title="Klikk for å bytte format" data-dato="08.10" data-tid="08:34">08:34</span>
+  <span class="topbar-version" id="topbar-version" onclick="toggleVersjonVisning()" title="Klikk for å bytte format" data-dato="12.10" data-tid="08:58">08:58</span>
 </div>
 
 <div class="nav">
@@ -590,19 +578,6 @@ body { font-family:var(--sans); background:var(--snow); color:var(--text); min-h
     <div id="stats-scooter-oversikt" style="padding:14px"></div>
   </div>
 </div>
-
-<div id="tab-admin" class="tab-content">
-  <div class="card">
-    <div class="card-header">Data</div>
-    <div class="card-body"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="btn btn-sm btn-outline" onclick="hentAltPaNytt()">⟳ Hent alt på nytt</button><span style="font-size:12px;color:var(--text2);flex:1;min-width:200px">Tømmer mellomlagrede data på denne enheten og henter alt fra regnearket.</span></div><label style="display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);cursor:pointer"><input type="checkbox" id="admin-vis-reload" onchange="settVisReloadKnapp(this.checked)" style="width:17px;height:17px;accent-color:var(--mid);cursor:pointer;flex-shrink:0"><span style="font-size:13px;color:var(--text)">Vis knappen under menylinjen<br><span style="font-size:11px;color:var(--text2)">Nyttig ved testing. Gjelder bare denne enheten og nettleseren.</span></span></label><label style="display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer"><input type="checkbox" id="admin-vis-ferskhet" onchange="settVisFerskhet(this.checked)" style="width:17px;height:17px;accent-color:var(--mid);cursor:pointer;flex-shrink:0"><span style="font-size:13px;color:var(--text)">Vis linjen «Sist oppdatert …»<br><span style="font-size:11px;color:var(--text2)">Står øverst på Dashboard og Logg. Gjelder bare denne enheten.</span></span></label><label style="display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer"><input type="checkbox" id="admin-vis-besok" onchange="settVisBesok(this.checked)" style="width:17px;height:17px;accent-color:var(--mid);cursor:pointer;flex-shrink:0"><span style="font-size:13px;color:var(--text)">Vis besøksteller i topplinja<br><span style="font-size:11px;color:var(--text2)">Lite tall ved versjonsnummeret: enheter innom siste 24 t. Gjelder bare denne enheten.</span></span></label></div>
-  </div>
-  <div class="card">
-    <div class="card-header">Scootere</div>
-    <div class="card-body" id="admin-scootere"><p style="font-size:13px;color:var(--text2)">Laster…</p></div>
-  </div>
-
-</div>
-
 <div id="tab-galleri" class="tab-content">
   <div class="card">
     <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
@@ -616,32 +591,6 @@ body { font-family:var(--sans); background:var(--snow); color:var(--text); min-h
 </div>
 
 <!-- Modal for redigering av scooter -->
-<div class="modal-backdrop" id="scooter-modal">
-  <div class="modal">
-    <div class="modal-header" id="scooter-modal-title">Ny scooter</div>
-    <div class="modal-body">
-      <div class="field"><label>Navn</label><input type="text" id="scooter-navn"></div>
-      <div class="field"><label>Km ved oppstart</label><input type="number" id="scooter-km-start" inputmode="numeric"></div>
-      <div class="field"><label>Bilde</label>
-        <div class="photo-drop" onclick="document.getElementById('scooter-bilde-input').click()">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <div style="margin-top:4px;font-size:12px">Trykk for å velge bilde</div>
-        </div>
-        <input type="file" id="scooter-bilde-input" accept="image/*" style="display:none">
-        <div id="scooter-bilde-preview" class="photo-preview" style="display:none"><img id="scooter-bilde-img" alt="Bilde av scooteren"></div>
-        <div id="scooter-bilde-status" class="sb-status" hidden role="status"></div>
-        <button type="button" id="scooter-bilde-fjern" class="sb-fjern" hidden onclick="fjernScooterBilde()">Fjern bilde</button>
-      </div>
-      <div class="field"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="scooter-aktiv" style="width:auto" checked><span style="text-transform:none;letter-spacing:normal">Aktiv (vises i valg)</span></label></div>
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px">
-        <button class="btn btn-danger" id="scooter-slett-btn" onclick="slettScooterModal()" style="display:none">Slett</button>
-        <div style="flex:1"></div>
-        <button class="btn btn-outline" onclick="lukkScooterModal()">Avbryt</button>
-        <button class="btn btn-primary" id="scooter-lagre-btn" onclick="lagreScooterModal()">Lagre</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <div id="toast" class="toast"></div>
 
@@ -702,8 +651,6 @@ let valgtSjafor = '';
 let valgtScooter = null;
 let valgtBildeUrls = []; // Array av URL-er (etter opplasting)
 let bildeOpplasterKoe = 0; // Antall bilder som venter på server-svar
-let scooterBildeUrl = ''; // For scooter-modal (kun ett bilde)
-let redigerScooterIdx = -1;
 let redigererTurId = null;  // ID på turen som redigeres (null = ny økt)
 let harFeilFraDenneOkta = false;  // Settes når bruker melder feil via "Rapporter feil"-knappen i Ny økt
 let _feilFraNyOkt = false;  // Midlertidig markør fra rapporterFeilFraNyOkt() → lagreFeilPanel()
@@ -893,7 +840,7 @@ function visTab(id) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   const tabEl = document.getElementById('tab-' + id);
   if (tabEl) tabEl.classList.add('active');
-  // btn-admin finnes ikke (Admin ble flyttet til topbar-ikon), så vi krasjer ikke om nav-btn mangler
+  // Noen faner (f.eks. galleri) åpnes fra topplinja og har ingen nav-knapp – da hopper vi bare over
   const btnEl = document.getElementById('btn-' + id);
   if (btnEl) btnEl.classList.add('active');
   window.scrollTo({top: 0, behavior: 'instant'});
@@ -909,7 +856,6 @@ function visTab(id) {
   }
   if (id === 'logg') renderLogg();
   if (id === 'stats') renderStats();
-  if (id === 'admin') renderAdmin();
   if (id === 'galleri') lastBildeGalleri();
   if (id === 'dashboard') renderDashboard();
   // Ser man på tall, skal de være ferske – henter i bakgrunnen hvis de er mer enn et minutt gamle
@@ -1629,13 +1575,6 @@ document.getElementById('photo-input').addEventListener('change', (e) => {
   if (filer.length) bkLeggTilFiler(filer);
   e.target.value = '';
 });
-// Scooter-bilde: kun ett bilde
-document.getElementById('scooter-bilde-input').addEventListener('change', async (e) => {
-  const fil = e.target.files[0];
-  if (!fil) return;
-  await lastOppScooterBilde(fil);
-  e.target.value = '';
-});
 
 async function lastOppEttTurBilde(fil) {
   return new Promise((resolve) => {
@@ -1673,75 +1612,6 @@ function oppdaterLagreKnapp() {
 
 // ── Scooterbilde (admin) ──
 // Nytt bilde lastes opp med en gang og vises lokalt. «Lagre» venter på opplastingen.
-// Etter lagring slettes det gamle bildet fra Drive; avbrytes endringen, slettes det nye.
-let _sbOpplasting = null;     // Promise mens et bilde lastes opp
-let _sbOpprinnelig = '';      // URL scooteren hadde da vinduet ble åpnet
-let _sbNyeOpplastet = [];     // URL-er lastet opp i denne redigeringen (kandidater for opprydding)
-function _sbFilId(url) { const m = String(url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/); return m ? m[1] : ''; }
-function _sbSlettStille(url) {
-  const id = _sbFilId(url);
-  if (!id) return;
-  // Ikke slett hvis bildet fortsatt brukes av en scooter eller tur
-  if (scootere.some(s => s.bildeUrl && _sbFilId(s.bildeUrl) === id)) return;
-  if (turer.some(t => String(t.bildeUrl || '').indexOf(id) > -1)) return;
-  apiKall({ action: 'slettBilde', bildeId: id }).catch(e => console.log('Opprydding av bilde feilet:', e));
-}
-function _sbStatus(type, tekst) {
-  const el = document.getElementById('scooter-bilde-status');
-  if (!el) return;
-  if (!type) { el.hidden = true; return; }
-  el.className = 'sb-status ' + type;
-  el.innerHTML = (type === 'laster' ? '<span class="bk-spin"></span>' : type === 'ok' ? '✓' : '⚠') + '<span>' + tekst + '</span>';
-  el.hidden = false;
-}
-function _sbOppdaterKnapper() {
-  const btn = document.getElementById('scooter-lagre-btn');
-  if (btn && !btn.dataset.lagrer) btn.textContent = _sbOpplasting ? 'Lagre (venter …)' : 'Lagre';
-  const fj = document.getElementById('scooter-bilde-fjern');
-  if (fj) fj.hidden = !scooterBildeUrl || !!_sbOpplasting;
-}
-function fjernScooterBilde() {
-  scooterBildeUrl = '';
-  document.getElementById('scooter-bilde-preview').style.display = 'none';
-  _sbStatus('ok', 'Bildet fjernes når du trykker Lagre.');
-  _sbOppdaterKnapper();
-}
-async function lastOppScooterBilde(fil) {
-  const jobb = (async () => {
-    const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = e => res(e.target.result); r.onerror = () => rej(new Error('Kunne ikke lese bildet')); r.readAsDataURL(fil); });
-    const komprimert = await komprimerBilde(dataUrl, _bildeMaal(), _bildeKvalitet());
-    document.getElementById('scooter-bilde-img').src = komprimert;
-    document.getElementById('scooter-bilde-preview').style.display = 'block';
-    _sbStatus('laster', 'Laster opp bildet … Du kan trykke Lagre – det lagres når opplastingen er ferdig.');
-    const res = await apiKall({
-      action: 'lastOppBilde',
-      filnavn: (fil.name || ('scooter-' + Date.now())).replace(/\.(png|heic|heif|webp)$/i, '.jpg'),
-      base64: komprimert, mimeType: 'image/jpeg', uploadId: _genUploadId()
-    });
-    if (res.feil) throw new Error(res.feil);
-    _bk.lokal[res.url] = komprimert;     // vis lokal kopi til Drive-miniatyren er klar
-    // Et tidligere opplastet (men ikke lagret) bilde i samme redigering er ikke lenger aktuelt
-    _sbNyeOpplastet.filter(u => u !== res.url).forEach(_sbSlettStille);
-    _sbNyeOpplastet = [res.url];
-    scooterBildeUrl = res.url;
-    return res.url;
-  })();
-  _sbOpplasting = jobb;
-  _sbOppdaterKnapper();
-  try {
-    await jobb;
-    _sbStatus('ok', 'Bildet er lastet opp. Trykk Lagre for å bruke det.');
-  } catch (err) {
-    console.error('Bildeopplasting feilet:', err);
-    _sbStatus('feil', 'Opplasting feilet: ' + err.message + ' Velg bildet på nytt.');
-    // Vis bildet scooteren faktisk har
-    if (scooterBildeUrl) document.getElementById('scooter-bilde-img').src = _thumb(scooterBildeUrl, 800);
-    else document.getElementById('scooter-bilde-preview').style.display = 'none';
-  } finally {
-    if (_sbOpplasting === jobb) _sbOpplasting = null;
-    _sbOppdaterKnapper();
-  }
-}
 
 const BK_APP = 'scooter';
 
@@ -3575,123 +3445,6 @@ async function slettBildeAdmin(filId, navn) {
   }
 }
 
-function renderAdmin() {
-  // Scootere
-  const scEl = document.getElementById('admin-scootere');
-  const scootereHtml = scootere.map((s,i) => {
-    const bildeHtml = s.bildeUrl
-      ? `<img src="${_thumb(s.bildeUrl, 200)}" loading="lazy" decoding="async" alt="" style="width:100%;height:100%;object-fit:cover">`
-      : '';
-    return `<div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center">
-      <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--ice),var(--border));flex-shrink:0;overflow:hidden">${bildeHtml}</div>
-      <div style="flex:1"><div style="font-weight:600">${s.navn}</div><div style="font-size:12px;color:var(--text2)">Km ved oppstart: ${s.kmStart||0} · ${s.aktiv?'Aktiv':'Inaktiv'}</div></div>
-      <button class="btn btn-sm btn-outline" onclick="visScooterModal(${i})">Endre</button>
-    </div>`;
-  }).join('');
-  scEl.innerHTML = scootereHtml + '<div style="text-align:right"><button class="btn btn-primary btn-sm" onclick="visScooterModal(-1)">+ Ny scooter</button></div>';
-}
-
-function visScooterModal(idx) {
-  redigerScooterIdx = idx;
-  if (idx === -1) {
-    document.getElementById('scooter-modal-title').textContent = 'Ny scooter';
-    document.getElementById('scooter-navn').value = '';
-    document.getElementById('scooter-km-start').value = '';
-    document.getElementById('scooter-aktiv').checked = true;
-    document.getElementById('scooter-bilde-preview').style.display = 'none';
-    document.getElementById('scooter-slett-btn').style.display = 'none';
-    scooterBildeUrl = '';
-  } else {
-    const s = scootere[idx];
-    document.getElementById('scooter-modal-title').textContent = 'Endre scooter';
-    document.getElementById('scooter-navn').value = s.navn;
-    document.getElementById('scooter-km-start').value = s.kmStart || 0;
-    document.getElementById('scooter-aktiv').checked = !!s.aktiv;
-    scooterBildeUrl = s.bildeUrl || '';
-    if (s.bildeUrl) {
-      document.getElementById('scooter-bilde-img').src = s.bildeUrl;
-      document.getElementById('scooter-bilde-preview').style.display = 'block';
-    } else {
-      document.getElementById('scooter-bilde-preview').style.display = 'none';
-    }
-    document.getElementById('scooter-slett-btn').style.display = 'inline-flex';
-  }
-  document.getElementById('scooter-bilde-input').value = '';
-  if (scooterBildeUrl) document.getElementById('scooter-bilde-img').src = _thumb(scooterBildeUrl, 800);
-  _sbOpprinnelig = scooterBildeUrl;
-  _sbNyeOpplastet = [];
-  _sbOpplasting = null;
-  _sbStatus(null);
-  _sbOppdaterKnapper();
-  document.getElementById('scooter-modal').classList.add('open');
-}
-function lukkScooterModal(etterLagring) {
-  document.getElementById('scooter-modal').classList.remove('open');
-  if (!etterLagring) {
-    // Avbrutt: bilder lastet opp i denne redigeringen brukes ikke → rydd bort
-    const pågår = _sbOpplasting;
-    const rydd = () => { _sbNyeOpplastet.forEach(_sbSlettStille); _sbNyeOpplastet = []; };
-    if (pågår) pågår.then(rydd, () => {}); else rydd();
-  }
-}
-async function lagreScooterModal() {
-  const navn = document.getElementById('scooter-navn').value.trim();
-  if (!navn) { toast('Skriv inn navn', 'err'); return; }
-  const btn = document.getElementById('scooter-lagre-btn');
-  if (btn.dataset.lagrer) return;
-  btn.dataset.lagrer = '1'; btn.disabled = true;
-  // Vent på bilde som fortsatt lastes opp
-  if (_sbOpplasting) {
-    btn.innerHTML = '<span class="bk-spin" style="border-color:rgba(255,255,255,.35);border-top-color:#fff;margin-right:6px;vertical-align:-2px"></span>Venter på bilde …';
-    try { await _sbOpplasting; } catch(e) {}
-  }
-  btn.innerHTML = '<span class="bk-spin" style="border-color:rgba(255,255,255,.35);border-top-color:#fff;margin-right:6px;vertical-align:-2px"></span>Lagrer …';
-  const km = parseFloat(document.getElementById('scooter-km-start').value) || 0;
-  const aktiv = document.getElementById('scooter-aktiv').checked;
-  const bildeUrl = scooterBildeUrl;
-  const gammelUrl = _sbOpprinnelig;
-
-  if (redigerScooterIdx === -1) {
-    scootere.push({ navn, kmStart: km, aktiv, bildeUrl });
-  } else {
-    scootere[redigerScooterIdx] = { navn, kmStart: km, aktiv, bildeUrl };
-  }
-  try {
-    const res = await apiKall({ action: 'lagreScootere', scootere: scootere });
-    if (res.feil) throw new Error(res.feil);
-    toast(bildeUrl !== gammelUrl ? 'Lagret ✓ – nytt bilde er i bruk' : 'Lagret ✓', 'ok');
-    // Det gamle bildet er erstattet/fjernet → slett det fra Drive
-    _sbNyeOpplastet = [];
-    if (gammelUrl && gammelUrl !== bildeUrl) _sbSlettStille(gammelUrl);
-    try { localStorage.removeItem(_START_CACHE_KEY); } catch(e) {}
-    lukkScooterModal(true);
-    renderAdmin();
-    renderScooterCards();
-  } catch(e) {
-    toast('Feil: ' + e.message, 'err');
-  } finally {
-    delete btn.dataset.lagrer; btn.disabled = false;
-    _sbOppdaterKnapper();
-  }
-}
-async function slettScooterModal() {
-  if (redigerScooterIdx === -1) return;
-  if (!confirm('Slette ' + scootere[redigerScooterIdx].navn + '?')) return;
-  const slettetBilde = scootere[redigerScooterIdx].bildeUrl;
-  scootere.splice(redigerScooterIdx, 1);
-  try {
-    const res = await apiKall({ action: 'lagreScootere', scootere: scootere });
-    if (res.feil) throw new Error(res.feil);
-    toast('Slettet ✓', 'ok');
-    if (slettetBilde) _sbSlettStille(slettetBilde);
-    lukkScooterModal();
-    renderAdmin();
-    renderScooterCards();
-  } catch(e) {
-    toast('Feil: ' + e.message, 'err');
-  }
-}
-
 // ── OPPSTART ──────────────────────────────────────────
 // Global state for kontakter og feil
 let kontakter = [];
@@ -4158,7 +3911,7 @@ function redigerKontakt(id) {
     <div style="margin-bottom:6px"><input type="tel" id="ek-tlf-${id}" value="${esc(k.telefon)}" placeholder="Telefon" style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-family:var(--sans);font-size:13px;background:white"></div>
     <div style="margin-bottom:6px"><input type="email" id="ek-epost-${id}" value="${esc(k.epost)}" placeholder="E-post" oninput="oppdaterVarslerBlokk('${id}')" style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-family:var(--sans);font-size:13px;background:white"></div>
     <div style="margin-bottom:8px"><input type="text" id="ek-notat-${id}" value="${esc(k.notat)}" placeholder="Notat" style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-family:var(--sans);font-size:13px;background:white"></div>
-    ${k.aktiv === false ? `<div style="margin-bottom:10px;padding:6px 10px;background:#FEF2F2;border-radius:6px;font-size:12px;color:#991B1B">⏸ Inaktiv sjåfør – endres fra maskin-appen</div>` : ''}
+    ${k.aktiv === false ? `<div style="margin-bottom:10px;padding:6px 10px;background:#FEF2F2;border-radius:6px;font-size:12px;color:#991B1B">⏸ Inaktiv sjåfør – endres av admin</div>` : ''}
     <div id="varsler-blokk-${id}">${varslerHtml}</div>
     <div style="display:flex;gap:6px;align-items:center">
       <button onclick="slettKontaktEntry('${id}')" title="Slett kontakt" style="padding:7px 10px;background:white;color:var(--danger);border:1.5px solid #FECACA;border-radius:6px;font-family:var(--sans);font-size:13px;cursor:pointer">🗑 Slett</button>
