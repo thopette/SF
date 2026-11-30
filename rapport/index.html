@@ -66,7 +66,7 @@ h2{font-size:17pt;font-weight:600;color:var(--navy);margin:0 0 1.5mm;letter-spac
 .forside .under{font-size:12pt;color:var(--svak);margin-top:7mm;line-height:1.5}
 .forside .fot{margin-top:auto;padding-bottom:16mm;font-size:9pt;color:var(--svak)}
 
-.tallrad{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.tallrad{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex-shrink:0}
 .tall{border:1px solid var(--linje);border-radius:3mm;padding:6mm 5mm;background:#FCFDFE}
 .tall .verdi{font-size:30pt;font-weight:600;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
 .tall .verdi small{font-size:15pt;font-weight:500;color:var(--svak)}
@@ -74,10 +74,10 @@ h2{font-size:17pt;font-weight:600;color:var(--navy);margin:0 0 1.5mm;letter-spac
 .tall .forkl{font-size:8pt;color:var(--svak);margin-top:1.5mm;line-height:1.4}
 .tall.fram{background:#F2F8FE;border-color:#BFDCF7}
 
-.kal{display:flex;flex-direction:column;gap:1.4mm}
+.kal{display:flex;flex-direction:column;gap:1.4mm;flex-shrink:0}
 .kalrad{display:grid;grid-template-columns:23mm repeat(31,1fr);align-items:stretch;gap:1px}
 .kalrad .mnd{font-size:8.5pt;color:var(--blekk);font-weight:600;align-self:center;padding-right:3mm;text-align:right;white-space:nowrap}
-.dag{position:relative;height:18mm;background:#F7FAFD;border-radius:1px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.dag{position:relative;height:11mm;background:#F7FAFD;border-radius:1px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .dag.tom{background:transparent}
 .dag.helg{background:#EEF4FA}
 .dag .snostolpe{position:absolute;left:0;right:0;top:0;background:var(--sno)}
@@ -89,7 +89,7 @@ h2{font-size:17pt;font-weight:600;color:var(--navy);margin:0 0 1.5mm;letter-spac
 .pr.marka.vedl{border-color:var(--marka)}
 .dagtall{display:grid;grid-template-columns:23mm repeat(31,1fr);gap:1px;margin-top:.8mm}
 .dagtall span{font-size:5.6pt;color:#AEBBC9;text-align:center}
-.tegn{display:flex;gap:7mm;align-items:center;flex-wrap:wrap;font-size:9pt;color:var(--blekk);margin:5mm 0 3mm}
+.tegn{display:flex;gap:7mm;align-items:center;flex-wrap:wrap;font-size:9pt;color:var(--blekk);margin:4mm 0 2.5mm}
 .tegn i{display:inline-flex;align-items:center;gap:2mm;font-style:normal}
 .tegn .boks{width:3.4mm;height:3.4mm;border-radius:50%;display:inline-block}
 .tegn .stolpe{width:3mm;height:5mm;background:var(--sno);display:inline-block;border-radius:.5mm}
@@ -112,7 +112,7 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
 .st-a{background:var(--naer)} .st-b{background:var(--marka)}
 .st-ant{font-size:8.5pt;color:var(--svak);text-align:right;font-variant-numeric:tabular-nums}
 
-.mnd-rutenett{display:grid;grid-template-columns:19mm repeat(6,1fr);gap:2.5mm 3mm;align-items:end}
+.mnd-rutenett{display:grid;grid-template-columns:19mm repeat(6,1fr);gap:2.5mm 3mm;align-items:end;flex-shrink:0}
 .mnd-hode{font-size:8pt;color:var(--svak);font-weight:600;text-transform:uppercase;letter-spacing:.4px;text-align:center}
 .mnd-navn{font-size:9.5pt;color:var(--blekk);font-variant-numeric:tabular-nums;padding-bottom:1mm}
 .mnd-c{position:relative;height:15mm;background:#F3F7FB;border-radius:1mm;display:flex;align-items:flex-end;justify-content:center}
@@ -122,11 +122,21 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
 .mnd-c.framhev i{background:var(--marka);opacity:.3}
 .mnd-c.framhev b{color:#A8470F}
 
-.fordel{display:flex;height:17mm;border-radius:2mm;overflow:hidden;gap:2px;background:#fff}
+.fordel{display:flex;height:17mm;border-radius:2mm;overflow:hidden;gap:2px;background:#fff;flex-shrink:0}
 .fordel div{display:flex;flex-direction:column;justify-content:center;padding:0 4mm;color:#fff;min-width:0}
 .fordel .v{font-size:16pt;font-weight:600;line-height:1}
 .fordel .m{font-size:8.5pt;opacity:.92;margin-top:1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .f-nysno{background:var(--naer)} .f-etter{background:#84b9f3;color:var(--navy)!important} .f-vedl{background:var(--marka)}
+
+.fase-bar{display:flex;gap:2px;height:9mm;border-radius:2mm;overflow:hidden;margin-top:1mm;flex-shrink:0}
+.fase-bar div{display:flex;align-items:center;justify-content:center;padding:0 3mm;min-width:8mm}
+.fase-bar div:first-child,.fase-bar div:last-child{justify-content:flex-start}
+.fase-bar span{font-size:8.5pt;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.f-kunst{background:var(--lilla)} .f-natur{background:#84b9f3} .f-marka{background:var(--naer)}
+.fase-bar .f-natur span{color:var(--navy)}
+.fase-chip{display:inline-block;width:3mm;height:3mm;border-radius:.7mm;vertical-align:-.2mm}
+.fase-chip.f-kunst{background:var(--lilla)} .fase-chip.f-natur{background:#84b9f3}
+.fase-chip.f-marka{background:var(--naer)}
 
 .skriv{border:1.4px dashed #B9CBDE;border-radius:2.5mm;padding:4mm 5mm;font-size:10.5pt;line-height:1.55;color:var(--blekk);
        min-height:24mm;background:#FBFDFF;outline:none}
@@ -191,6 +201,10 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzFc0f_-zb3VHWSn424MS3MTjgDO0eU-YyV89lC79ZkdIDQnkxrEQD5bZAy9rZV2EV7A/exec';
 const PIN = '1234';
+// Sesongene før denne er importert fra forrige system og brukes ikke i
+// sammenligninger. Historikken kommer tilbake av seg selv når det finnes
+// flere sesonger ført i den nye kjøreboka.
+const FORSTE_EKTE_SESONG = '2026/27';
 const MND_NAVN = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 const MND_KORT = ['Jan','Feb','Mar','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Des'];
 let GRUNNLAG = null, VALGT = null;
@@ -408,7 +422,12 @@ function flis(verdi, enhet, merkelapp, forkl, fram) {
 
 function tegnRapport(b) {
   const sesongNavn = b.sesong;
-  const sesonger = Object.keys(b.perSesong).sort();
+  // Ser vi på en ekte sesong, sammenlign bare mot andre ekte sesonger.
+  // Ser vi på en importert sesong, vis den alene – ingen sammenligning.
+  const alleSesonger = Object.keys(b.perSesong).sort();
+  const sesonger = b.sesong >= FORSTE_EKTE_SESONG
+    ? alleSesonger.filter(s => s >= FORSTE_EKTE_SESONG)
+    : [b.sesong];
   const n = b.perSesong[sesongNavn] || { nDager: 0, nNilDager: 0, turer: 0, nilTurer: 0, perUke: 0, medianGap: 0, maksGap: 0, perMnd: {} };
   let side = 1;
   const ut = [];
@@ -566,6 +585,36 @@ function felt(navn, etikett, hint, b) {
     + '<div class="skriv" contenteditable="true" data-felt="' + navn + '" data-hint="' + esc(hint) + '">' + esc(v) + '</div></div>';
 }
 
+/* Hvor raskt hvert snøfall ble fulgt av kjøring. Bøttene utelukker hverandre
+   og summerer seg til antall snøfall – kumulative tall leses feil. */
+function oppfolging(b) {
+  const T = b.terskel > 0 ? b.terskel : 0.05;
+  const medSno = Object.keys(b.vaer).sort()
+    .filter(d => d >= b.sp.fra && d <= b.sp.til && (b.vaer[d].sno || 0) >= T);
+  if (!medSno.length) return '';
+  const bøtte = { 0: 0, 1: 0, sein: 0, ingen: 0 };
+  medSno.forEach(d => {
+    for (let k = 0; k <= 3; k++) {
+      if (b.tl[pluss(d, k)]) { bøtte[k <= 1 ? k : 'sein']++; return; }
+    }
+    bøtte.ingen++;
+  });
+  const pst = n => Math.round(100 * n / medSno.length);
+  const rad = (navn, n) => '<tr><td style="color:var(--svak)">' + navn + '</td>'
+    + '<td class="n" style="font-weight:600;width:14mm">' + n + '</td>'
+    + '<td class="n" style="color:var(--svak);width:16mm">' + pst(n) + ' %</td></tr>';
+  return '<div class="stablet" style="margin-top:5mm">'
+    + '<div class="st-tittel">Hvor raskt de ' + medSno.length + ' snøfallene ble kjørt opp</div>'
+    + '<table class="tett" style="max-width:110mm"><tbody>'
+    + rad('Samme døgn', bøtte[0])
+    + rad('Døgnet etter', bøtte[1])
+    + rad('To eller tre døgn etter', bøtte.sein)
+    + rad('Ikke kjørt opp innen tre døgn', bøtte.ingen)
+    + '</tbody></table>'
+    + '<p class="smaa" style="margin-top:2mm">Radene utelukker hverandre og summerer seg til '
+    + medSno.length + '.</p></div>';
+}
+
 function tegnTidslinje(b) {
   const sp = b.sp, fraM = 10, rekke = [];           // november → april
   const y = parseInt(b.sesong.slice(0, 4), 10);
@@ -591,13 +640,17 @@ function tegnTidslinje(b) {
       const sn = b.snoPa(n);
       let c = '<div class="dag' + (ud === 0 || ud === 6 ? ' helg' : '') + '" data-n="' + n + '">';
       if (sn > 0) c += '<div class="snostolpe' + (sn < b.terskel ? ' liten' : '') + '" style="height:'
-        + Math.max(1.2, Math.min(sn / maks, 1) * 11) + 'mm"></div>';
+        + Math.max(1.2, Math.min(sn / maks, 1) * 8) + 'mm"></div>';
       const k = b.tl[n];
       if (k) {
         const ny = b.merkelapp(n) !== 'vedlikehold';
+        // Én prikk per økt: to økter samme døgn skal vises som to prikker
+        // .repeat() må omslutte hele uttrykket – uten parentes binder den seg
+        // bare til siste strengbit og river HTML-en i filler.
+        const vedl = ny ? '' : ' vedl';
         c += '<div class="prikker">'
-          + (k.marka ? '<span class="pr marka' + (ny ? '' : ' vedl') + '"></span>' : '')
-          + (k.nil ? '<span class="pr naer' + (ny ? '' : ' vedl') + '"></span>' : '') + '</div>';
+          + ('<span class="pr marka' + vedl + '"></span>').repeat(k.marka)
+          + ('<span class="pr naer' + vedl + '"></span>').repeat(k.nil) + '</div>';
       }
       h += c + '</div>';
     }
@@ -606,8 +659,10 @@ function tegnTidslinje(b) {
   h += '<div class="dagtall"><span></span>';
   for (let d = 1; d <= 31; d++) h += '<span>' + (d % 5 === 0 || d === 1 ? d : '') + '</span>';
   h += '</div></div>';
+  h += oppfolging(b);
   h += '<div class="kilde">Snøfall er døgnverdier fra værarkivet for Sørli. Lys stolpe betyr mindre enn '
-    + nb(b.terskel) + ' cm — for lite til å utløse kjøring. Kjøringene er hentet fra loggen.</div>';
+    + nb(b.terskel) + ' cm — for lite til å utløse kjøring. Værarkivet oppgir ett tall per døgn, '
+    + 'ikke klokkeslett, så oppfølging måles i døgn. Kjøringene er hentet fra loggen.</div>';
   return h;
 }
 
@@ -629,6 +684,46 @@ function tegnMaaneder(b, sesonger) {
     });
   });
   return h + '</div></div>';
+}
+
+/* Hvor lenge sesongen varte, delt på fasene. Det er dette tallet som svarer
+   på «hvor lenge holdt dere det gående uten naturlig snø». */
+function sesonglengde(b, vist) {
+  const p = b.perSesong[b.sesong];
+  const dager = p ? Object.keys(p.dager).sort() : [];
+  if (dager.length < 2) return '';
+  const start = dager[0], slutt = dager[dager.length - 1];
+  const totalt = nDager(start, slutt) + 1;
+
+  const faser = [];
+  if (vist.kunstsno && vist.naturlig && vist.naturlig > vist.kunstsno) {
+    faser.push(['Kunstsnø', vist.kunstsno, pluss(vist.naturlig, -1), 'f-kunst']);
+    if (vist.marka && vist.marka > vist.naturlig) {
+      faser.push(['Naturlig snø i nærområdet', vist.naturlig, pluss(vist.marka, -1), 'f-natur']);
+      faser.push(['Hele løypenettet', vist.marka, slutt, 'f-marka']);
+    } else {
+      faser.push(['Naturlig snø', vist.naturlig, slutt, 'f-natur']);
+    }
+  } else if (vist.marka && vist.marka > start) {
+    faser.push(['Bare nærområdet', start, pluss(vist.marka, -1), 'f-kunst']);
+    faser.push(['Hele løypenettet', vist.marka, slutt, 'f-marka']);
+  } else {
+    return '';
+  }
+
+  const d = f => nDager(f[1], f[2]) + 1;
+  const bar = faser.map(f => '<div class="' + f[3] + '" style="flex:' + d(f) + '">'
+    + '<span>' + (d(f) >= 5 ? d(f) + ' døgn' : d(f)) + '</span></div>').join('');
+  const rader = faser.map(f => '<tr><td><span class="fase-chip ' + f[3] + '"></span>&nbsp; ' + f[0] + '</td>'
+    + '<td style="color:var(--svak)">' + kort(f[1]) + ' – ' + kort(f[2]) + '</td>'
+    + '<td class="n" style="font-weight:600">' + d(f) + '</td></tr>').join('')
+    + '<tr><td><b>Hele sesongen</b></td><td style="color:var(--svak)">' + kort(start) + ' – ' + kort(slutt)
+    + '</td><td class="n" style="font-weight:600">' + totalt + '</td></tr>';
+
+  return '<div class="stablet" style="margin-top:8mm">'
+    + '<div class="st-tittel">Sesongens lengde</div>'
+    + '<div class="fase-bar">' + bar + '</div>'
+    + '<table class="tett" style="margin-top:3mm;max-width:130mm"><tbody>' + rader + '</tbody></table></div>';
 }
 
 function tegnFaser(b, sesonger) {
@@ -653,16 +748,12 @@ function tegnFaser(b, sesonger) {
   });
   h += '</tbody></table>';
 
-  if (utledet.kunstsno || utledet.naturlig) {
-    h += '<div class="stablet" style="margin-top:8mm"><div class="st-tittel">Sesongen ' + esc(b.sesong) + ' i tre faser</div>'
-      + '<table class="tett"><tbody>'
-      + '<tr><td style="width:62mm"><b>Kunstsnø</b> — første kjøring i nærområdet</td><td>' + (vist.kunstsno ? norsk(vist.kunstsno) : '–') + '</td></tr>'
-      + '<tr><td><b>Naturlig snø i nærområdet</b> — første avstikker som ikke går på kunstsnø</td><td>' + (vist.naturlig ? norsk(vist.naturlig) : '–') + '</td></tr>'
-      + '<tr><td><b>Marka kjørbar</b> — første tur på en runde utenfor nærområdet</td><td>' + (vist.marka ? norsk(vist.marka) : '–') + '</td></tr>'
-      + '</tbody></table></div>';
-  }
+  h += sesonglengde(b, vist);
 
   h += '<div class="overstyr">'
+    + '<span class="lbl">Kunstsnø startet</span>'
+    + '<span class="utledet">utledet: ' + (utledet.kunstsno ? kort(utledet.kunstsno) : 'ingen') + '</span>'
+    + '<input type="date" data-overstyr="datoKunstsno" value="' + (o.datoKunstsno || '') + '">'
     + '<span class="lbl">Naturlig snø i nærområdet</span>'
     + '<span class="utledet">utledet: ' + (utledet.naturlig ? kort(utledet.naturlig) : 'ingen') + '</span>'
     + '<input type="date" data-overstyr="datoNaturlig" value="' + (o.datoNaturlig || '') + '">'
@@ -760,6 +851,8 @@ function tegn() {
   VALGT_B = beregn(GRUNNLAG, VALGT, terskel, medFeil);
   document.getElementById('rapport').innerHTML = tegnRapport(VALGT_B);
   koble();
+  if (VALGT < FORSTE_EKTE_SESONG)
+    status('Importert sesong – vises alene, uten sammenligning');
 }
 async function start() {
   try {
@@ -780,9 +873,12 @@ function etterGrunnlag() {
     const d = String(t['Dato'] || '').slice(0, 10);
     if (d) sesonger[sesongAv(d)] = 1;
   });
+  // Alle sesonger kan velges. De importerte merkes, slik at det går fram hvorfor
+  // rapporten ser annerledes ut – sammenligningene er sperret til ekte sesonger.
   const liste = Object.keys(sesonger).sort().reverse();
   const sel = document.getElementById('v-sesong');
-  sel.innerHTML = liste.map(s => '<option>' + s + '</option>').join('');
+  sel.innerHTML = liste.map(s => '<option value="' + s + '">' + s
+    + (s < FORSTE_EKTE_SESONG ? ' (importert)' : '') + '</option>').join('');
   document.getElementById('laster').style.display = 'none';
   document.getElementById('verktoy').style.display = 'flex';
   sel.addEventListener('change', tegn);
