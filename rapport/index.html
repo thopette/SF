@@ -112,6 +112,19 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
 .st-a{background:var(--naer)} .st-b{background:var(--marka)}
 .st-ant{font-size:8.5pt;color:var(--svak);text-align:right;font-variant-numeric:tabular-nums}
 
+/* Tredelingen av turene. Summerer til totalen, slik at prosentene ikke
+   kan leses som overlappende slik 94 % og 63 % kunne. */
+.tredel{margin-top:8mm;flex-shrink:0}
+.tr-tittel{font-size:9pt;font-weight:600;color:var(--blekk);margin-bottom:3.5mm}
+.tr-rad{display:grid;grid-template-columns:11mm 76mm 1fr 13mm;align-items:center;gap:4mm;margin-bottom:2mm}
+.tr-ant{font-size:11pt;font-weight:600;color:var(--blekk);text-align:right;font-variant-numeric:tabular-nums}
+.tr-navn{font-size:9pt;color:var(--blekk)}
+.tr-spor{height:5mm;background:#eef1f5;border-radius:1px}
+.tr-spor i{display:block;height:100%;border-radius:1px}
+.tr-pst{font-size:9pt;font-weight:600;color:var(--svak);text-align:right;font-variant-numeric:tabular-nums}
+.tr-sum{border-top:1px solid var(--linje);margin-top:3mm;padding-top:2.5mm}
+.tr-sum .tr-navn{color:var(--svak)}
+
 .mnd-rutenett{display:grid;grid-template-columns:19mm repeat(6,1fr);gap:2.5mm 3mm;align-items:end;flex-shrink:0}
 .mnd-hode{font-size:8pt;color:var(--svak);font-weight:600;text-transform:uppercase;letter-spacing:.4px;text-align:center}
 .mnd-navn{font-size:9.5pt;color:var(--blekk);font-variant-numeric:tabular-nums;padding-bottom:1mm}
@@ -343,6 +356,37 @@ function beregn(g, sesong, terskel, medFeil) {
     else if (TEKSTKATEGORIER.some(([, re]) => re.test(tekst))) nilUtvidet++;
   });
 
+  /* Man–tor: kravet er at nærområdet kjøres minst én gang i døgnet mandag
+     til torsdag. Bare døgn der nettet var i drift teller med – det vil si
+     at det ble kjørt minst én gang i de sju foregående døgnene. Vinduet er
+     ikke kritisk: 4 eller 10 døgn gir 58 % og 56 % mot 57 % her.
+     Døgnet regnes som oppfylt når en tur berørte NILs anlegg, ikke bare
+     når løypefeltet sier NIL – ellers faller tallet 14 poeng av samme
+     grunn som skiller 94 % fra 63 % lenger opp på siden. */
+  const dagerAlle = {}, dagerNil = {};
+  iSesong.forEach(t => {
+    const d = String(t['Dato'] || '').slice(0, 10);
+    if (!d) return;
+    dagerAlle[d] = 1;
+    const tekst = ((t['Merknader'] || '') + ' ' + (t['Avstikkere'] || '') + ' ' + (t['Beskrivelse'] || '')).toLowerCase();
+    if (erNilLoype(t['Løype'], loyper) || TEKSTKATEGORIER.some(([, re]) => re.test(tekst))) dagerNil[d] = 1;
+  });
+  const manTor = { iDrift: 0, kjort: 0, bomMnd: {} };
+  const kjoredager = Object.keys(dagerAlle).sort();
+  if (kjoredager.length) {
+    const siste = kjoredager[kjoredager.length - 1];
+    for (let d = kjoredager[0]; d <= siste; d = pluss(d, 1)) {
+      const u = dato(d).getUTCDay();
+      if (u < 1 || u > 4) continue;
+      let drift = false;
+      for (let k = 1; k <= 7 && !drift; k++) if (dagerAlle[pluss(d, -k)]) drift = true;
+      if (!drift) continue;
+      manTor.iDrift++;
+      if (dagerNil[d]) manTor.kjort++;
+      else { const m = d.slice(0, 7); manTor.bomMnd[m] = (manTor.bomMnd[m] || 0) + 1; }
+    }
+  }
+
   /* Kategorier: strukturert avstikkerfelt når det finnes, ellers merknadstekst */
   let strukturert = 0;
   iSesong.forEach(t => { if (String(t['Avstikkere'] || '').trim()) strukturert++; });
@@ -402,7 +446,7 @@ function beregn(g, sesong, terskel, medFeil) {
       logg: logg };
   }).sort((a, b) => String(a.dato).localeCompare(String(b.dato))) : [];
 
-  return { sesong, sp, terskel, perSesong, iSesong, nilLoype, nilUtvidet, kategorier, brukStrukturert,
+  return { sesong, sp, terskel, perSesong, iSesong, nilLoype, nilUtvidet, manTor, kategorier, brukStrukturert,
            faser: { kunstsno: fKunstsno, naturlig: fNaturlig, marka: fMarka }, tl, merke, feil,
            vaer, snoPa, merkelapp, tekst: (g.sesongrapport || {})[sesong] || {} };
 }
@@ -451,13 +495,27 @@ function tegnRapport(b) {
     + '<div class="tallrad">'
     + flis(pst(b.nilUtvidet, tTurer), '%', 'av turene berørte NILs anlegg',
         'Løypefeltet sier NIL, eller merknaden nevner et av anleggene.', true)
-    + flis(pst(b.nilLoype, tTurer), '%', 'hadde NIL som registrert løype',
-        b.nilLoype + ' av ' + tTurer + ' turer. Tallet står i løypefeltet, uten tolkning av fritekst.')
+    + flis(pst(b.manTor.kjort, b.manTor.iDrift), '%', 'av man–tor-døgnene ble nærområdet kjørt',
+        b.manTor.kjort + ' av ' + b.manTor.iDrift + ' døgn der nettet var i drift. Kravet er minst én kjøring i døgnet.')
     + flis(nb(Math.round(n.perUke * 10) / 10), '', 'kjøringer i uka i nærområdet',
         'Snitt over uker med kjøring. Vanligste opphold mellom to kjøringer: ' + n.medianGap + (n.medianGap === 1 ? ' dag.' : ' dager.'))
     + flis(pst(tTurer - b.nilUtvidet, tTurer), '%', 'gjaldt bare marka',
         (tTurer - b.nilUtvidet) + ' av ' + tTurer + ' turer berørte ingen av NILs anlegg.')
     + '</div>';
+
+  /* Tredelingen: samme turer, delt i tre som ikke overlapper. Uten denne
+     ser 94 % og 63 % ut som to konkurrerende tall for det samme. */
+  const trRad = (ant, navn, farge) => '<div class="tr-rad"><span class="tr-ant">' + ant + '</span>'
+    + '<span class="tr-navn">' + navn + '</span>'
+    + '<span class="tr-spor"><i style="width:' + Math.round(100 * ant / (tTurer || 1)) + '%;background:' + farge + '"></i></span>'
+    + '<span class="tr-pst">' + pst(ant, tTurer) + ' %</span></div>';
+  s2 += '<div class="tredel"><div class="tr-tittel">De samme turene, delt i tre</div>'
+    + trRad(b.nilLoype, 'Registrert med nærområdet som løype', 'var(--naer)')
+    + trRad(b.nilUtvidet - b.nilLoype, 'Marka-tur som også tok et av NILs anlegg', 'var(--sno)')
+    + trRad(tTurer - b.nilUtvidet, 'Bare marka, berørte ingen av anleggene', 'var(--marka)')
+    + '<div class="tr-rad tr-sum"><span class="tr-ant">' + tTurer + '</span>'
+    + '<span class="tr-navn">turer i alt. De to øverste utgjør de ' + pst(b.nilUtvidet, tTurer)
+    + ' % som berørte NILs anlegg.</span><span></span><span></span></div></div>';
   if (sesonger.length > 1) {
     s2 += '<div class="stablet"><div class="st-tittel">Andel av turene som berørte NILs anlegg, per sesong</div>';
     sesonger.forEach(s => {
