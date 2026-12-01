@@ -184,7 +184,162 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
   .overstyr{border:none;background:none;padding:0;display:block}
   .overstyr input,.overstyr .lbl,.overstyr .utledet{display:none}
   .overstyr .grunn{border:none;background:none;padding:0;font-size:10.5pt}
+  .panel{display:none!important}
 }
+
+/* ══ Skiforeningen-rapporten ═══════════════════════════ */
+.fa{background:var(--naer)} .fb{background:var(--marka)} .fc{background:var(--lilla)} .fd{background:#6B7A8F}
+.prikk{width:3.2mm;height:3.2mm;border-radius:50%;display:inline-block;vertical-align:-.4mm}
+.to-kol{display:grid;grid-template-columns:1fr 1fr;gap:9mm;align-items:start}
+.notis{background:#FFFBEF;border:1px solid #F0DFB4;border-radius:2mm;padding:3.5mm 4.5mm;font-size:8.5pt;
+       color:#7E5109;line-height:1.5;margin-top:5mm;margin-bottom:0}
+.kal.smal .dag{height:7.4mm}
+/* Snøsiden har både bjelke, kalender og to tabeller – den trenger litt
+   strammere mål enn de andre for å holde seg innenfor arket. */
+.ark .snoside .fordel{height:14mm}
+.snoside table.tett td,.snoside table.tett th{padding:1.2mm 3mm 1.2mm 0}
+.tallrad.slank .tall{padding:3.5mm 4.5mm}
+.tallrad.slank .verdi{font-size:23pt}
+.tallrad.slank .merkelapp{margin-top:2mm}
+.mini{font-size:8.5pt;color:var(--svak);margin-top:2mm;line-height:1.45}
+
+/* Fordelingsbjelke med tekstrad under */
+.fordel div{min-width:25mm}
+.fordel .v{font-size:17pt;white-space:nowrap}
+.fordel-tekst{display:flex;gap:11mm;margin-top:3mm;align-items:center;flex-shrink:0}
+.fordel-tekst > div{display:flex;align-items:center;gap:2mm}
+.fordel-tekst b{font-size:9.5pt;font-weight:600;color:var(--navy)}
+.fordel-tekst .n{font-size:9pt;color:var(--svak)}
+.fordel-tekst .chip{display:inline-block;width:3.4mm;height:3.4mm;border-radius:.7mm}
+.pr.o-naer{background:var(--naer)} .pr.o-marka{background:var(--marka)}
+u.o-naer{background:var(--naer)} u.o-marka{background:var(--marka)}
+.pr.k-nysno{background:var(--naer)} .pr.k-etterarbeid{background:#84b9f3}
+.pr.k-vedlikehold{background:var(--marka)}
+
+/* Økter per ukedag */
+.uke-rutenett{display:grid;grid-template-columns:19mm repeat(7,1fr);gap:2mm 3mm;align-items:end;margin-top:2mm;flex-shrink:0}
+.uke-navn{font-size:9pt;color:var(--blekk);padding-bottom:1.5mm}
+.uke-c{background:#F3F7FB;border-radius:1.5mm;display:flex;flex-direction:column;align-items:center;padding:2mm 2mm 0}
+.uke-c em{font-style:normal;font-size:9pt;font-weight:600;color:var(--navy);
+          font-variant-numeric:tabular-nums;margin-bottom:1.5mm}
+.uke-stolper{height:20mm;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2mm}
+.uke-rutenett.kort .uke-stolper{height:14mm}
+.uke-rutenett.kort .uke-c{padding-top:1.5mm}
+.uke-c u{display:block;width:4mm;border-radius:.8mm .8mm 0 0;text-decoration:none;min-height:.7mm}
+
+/* Førerstolper */
+.fb-rad{display:grid;grid-template-columns:52mm 1fr 30mm;align-items:center;gap:5mm;margin-bottom:3mm}
+.fb-navn{font-size:11pt;color:var(--blekk)}
+.fb-spor{height:8mm;background:#F3F7FB;border-radius:1mm;overflow:hidden}
+.fb-spor i{display:block;height:100%;border-radius:0 1mm 1mm 0}
+.fb-tall{font-size:13pt;font-weight:600;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.fb-tall span{font-size:8.5pt;font-weight:400;color:var(--svak)}
+
+/* Frivillige */
+.fv-rad{display:grid;grid-template-columns:34mm 1fr 30mm;align-items:center;gap:4mm;margin-bottom:3mm}
+.fv-navn{font-size:9.5pt;color:var(--blekk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fv-spor{height:6.5mm;background:#F3F7FB;border-radius:1mm;overflow:hidden}
+.fv-spor i{display:block;height:100%;background:var(--lilla);border-radius:0 1mm 1mm 0}
+.fv-tall{font-size:10.5pt;font-weight:600;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.fv-tall span{font-size:8pt;font-weight:400;color:var(--svak)}
+
+/* Løypefordeling per fører */
+.lp-rad{display:grid;grid-template-columns:62mm 1fr 14mm;align-items:center;gap:4mm;margin-bottom:2.2mm}
+.lp-navn{font-size:9.5pt;color:var(--blekk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-spor{display:flex;gap:1.5px;height:6mm}
+.lp-spor i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:8pt;
+           font-weight:600;color:#fff;border-radius:.6mm;min-width:3mm}
+.lp-spor i.fb{color:var(--navy)}
+.lp-ant{font-size:9pt;color:var(--svak);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Månedsrutenett, enkel variant */
+.mnd-rutenett.enkel{grid-template-columns:repeat(8,1fr)}
+.mnd-rutenett.enkel .mnd-c{height:11mm}
+.mnd-rutenett.enkel .mnd-c i{opacity:.5}
+
+/* Helgeberedskap */
+.hb-rutenett{display:grid;grid-template-columns:13mm repeat(var(--hb), 1fr);gap:1.4mm;align-items:stretch;flex-shrink:0}
+.hb-navn{font-size:8.5pt;color:var(--blekk);font-weight:600;display:flex;align-items:center}
+.hb-hode{font-size:7pt;color:var(--svak);text-align:center;padding-bottom:1mm;white-space:nowrap}
+.hb-hode.ute{color:#C3CEDA}
+.hb-c{height:7.5mm;background:#F3F7FB;border-radius:1mm;display:flex;align-items:center;
+      justify-content:center;gap:1.2mm}
+.hb-c.etter{background:#F9FBFD}
+.hb-c.ute{background:repeating-linear-gradient(45deg,#E6ECF3 0 1.2mm,#F4F7FA 1.2mm 2.4mm)}
+.hb-pr{width:2.8mm;height:2.8mm;border-radius:50%}
+.hb-pr.o-naer{background:var(--naer)} .hb-pr.o-marka{background:var(--marka)}
+.mangelliste{list-style:none;margin:0;padding:0;columns:2;column-gap:7mm}
+.mangelliste li{font-size:9pt;line-height:1.45;color:var(--blekk);margin-bottom:1.2mm;break-inside:avoid}
+.mangelliste b{font-weight:600;color:var(--navy)}
+.mangelliste span{color:var(--svak);font-size:8pt}
+
+/* Strekk for strekk */
+.sg-rutenett{display:grid;grid-template-columns:50mm repeat(var(--sg), 1fr) 12mm 11mm;
+             gap:1.2mm;align-items:stretch;flex-shrink:0}
+.sg-navn{font-size:9pt;color:var(--blekk);display:flex;align-items:center;gap:2mm;
+         white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-hode{font-size:6.8pt;color:var(--svak);text-align:center;padding-bottom:1mm;white-space:nowrap}
+.sg-c{height:7mm;border-radius:1mm;background:#F3F7FB;display:flex;align-items:center;
+      justify-content:center;font-size:8pt;font-weight:600;color:#fff}
+.sg-c.n0{color:transparent}
+.sg-c.n1{background:#BBD9F6;color:var(--navy)}
+.sg-c.n2{background:#7FB6EE}
+.sg-c.n3{background:#4A96E5}
+.sg-c.n4{background:var(--naer)}
+.sg-c.stengt{background:repeating-linear-gradient(45deg,#E2E8F0 0 1.2mm,#F4F7FA 1.2mm 2.4mm)}
+.sg-c.apen{background:#FAFCFE}
+.sg-tot,.sg-sist{display:flex;align-items:center;justify-content:flex-end;font-size:8.5pt;
+                 color:var(--blekk);font-variant-numeric:tabular-nums}
+.sg-sist{color:var(--svak);font-size:8pt}
+.sg-merke{font-size:6.5pt;font-weight:600;text-transform:uppercase;letter-spacing:.4px;
+          padding:.5mm 1.6mm;border-radius:1mm;white-space:nowrap}
+.sg-merke.helt{background:#EDF2F7;color:var(--svak)}
+.sg-merke.delvis{background:#FDF2E3;color:#9A5B10}
+.sg-navn.under{padding-left:5mm;font-size:8.5pt;color:var(--svak)}
+.tegn .boks.n1{background:#BBD9F6} .tegn .boks.n2{background:#7FB6EE} .tegn .boks.n4{background:var(--naer)}
+.tegn .boks.stengt{background:repeating-linear-gradient(45deg,#E2E8F0 0 .8mm,#F4F7FA .8mm 1.6mm)}
+.tegn .boks.n1,.tegn .boks.n2,.tegn .boks.n4,.tegn .boks.stengt{border-radius:1px}
+
+/* Feilstatus */
+.stat-merk{display:inline-block;font-size:7.5pt;font-weight:600;padding:.6mm 2mm;border-radius:1mm;
+  letter-spacing:.3px;text-transform:uppercase}
+.s-ny{background:#FDECEC;color:#B03030} .s-pa{background:#FDF2E3;color:#9A5B10} .s-fe{background:#EAF7F1;color:#1C7A50}
+
+/* ══ Innstillingspanel – kun skjerm ════════════════════ */
+.panel{max-width:var(--ark-b);margin:26px auto 60px;background:#fff;border-radius:4mm;
+       padding:9mm 10mm 10mm;box-shadow:0 3px 18px rgba(0,0,0,.28)}
+.panel h3{font-size:15pt;color:var(--navy);margin:0 0 2mm}
+.panel > p{font-size:10pt;color:var(--svak);line-height:1.55;margin:0 0 6mm;max-width:190mm}
+.vg-liste{display:flex;flex-direction:column;gap:3mm}
+.vg-rad{border:1.5px solid var(--linje);border-radius:2.5mm;padding:4mm 5mm;background:#FCFDFE}
+.vg-rad.på{border-color:#C9D9EA;background:#F7FBFF}
+.vg-topp{display:flex;align-items:center;justify-content:space-between;gap:4mm}
+.vg-hel{display:flex;align-items:center;gap:2.5mm;font-size:11pt;color:var(--blekk);cursor:pointer}
+.vg-hel b{font-weight:600;color:var(--navy)}
+.vg-hint{font-size:8.5pt;color:var(--svak)}
+.vg-status{font-size:8pt;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
+           color:#9A5B10;background:#FDF2E3;padding:1mm 2.5mm;border-radius:1.5mm}
+.vg-boks{width:4.2mm;height:4.2mm;border:1.5px solid #B9CBDE;border-radius:1mm;background:#fff;
+         display:flex;align-items:center;justify-content:center;font-size:8pt;color:#fff;flex-shrink:0}
+.vg-av.på .vg-boks,.vg-hel .vg-boks:not(:empty){background:var(--mid);border-color:var(--mid)}
+.vg-avstikkere{display:flex;flex-wrap:wrap;gap:2mm 3mm;margin-top:3.5mm;padding-left:7mm}
+.vg-av{display:flex;align-items:center;gap:2mm;font-size:9.5pt;color:var(--blekk);
+       border:1.2px solid var(--linje);border-radius:1.8mm;padding:1.5mm 3mm;background:#fff;cursor:pointer}
+.vg-av.på{border-color:var(--mid);background:#EEF5FD;color:var(--navy);font-weight:600}
+.vg-ingen{margin-top:3mm;padding-left:7mm;font-size:9pt;color:#A7B6C6;font-style:italic}
+.vg-detalj{display:flex;gap:4mm;margin-top:4mm;padding-left:7mm;flex-wrap:wrap}
+.vg-detalj label{display:flex;flex-direction:column;gap:1.2mm;font-size:8pt;color:var(--svak);
+                 text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.vg-detalj input{font-family:var(--sans);font-size:10pt;padding:2mm 3mm;border:1.5px solid var(--linje);
+                 border-radius:1.8mm;background:#fff;color:var(--blekk);min-width:40mm;text-transform:none;
+                 letter-spacing:0;font-weight:400}
+.vg-datoer{display:flex;gap:6mm;flex-wrap:wrap;margin-bottom:2mm}
+.vg-datoer label{display:flex;flex-direction:column;gap:1.4mm;font-size:10pt;color:var(--blekk);font-weight:600}
+.vg-utledet{font-size:8.5pt;color:var(--svak);font-weight:400}
+.vg-datoer input{font-family:var(--sans);font-size:10pt;padding:2.2mm 3mm;border:1.5px solid var(--linje);
+                 border-radius:1.8mm;background:#fff;color:var(--blekk);min-width:48mm}
+.vg-json{font-size:9pt;color:var(--svak);margin:6mm 0 0}
+.vg-json code{font-family:var(--mono);font-size:8.5pt;background:#F1F5FA;padding:.5mm 1.5mm;border-radius:1mm}
 </style></head><body>
 
 <div id="pin"><div class="boks">
@@ -197,7 +352,7 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
 <div class="verktoy" id="verktoy" style="display:none">
   <b>Løyperapport</b>
   <label>Sesong <select id="v-sesong"></select></label>
-  <label>Mottaker <select id="v-type"><option value="nil">Nittedal idrettslag</option></select></label>
+  <label>Mottaker <select id="v-type"><option value="nil">Nittedal idrettslag</option><option value="sf">Skiforeningen</option></select></label>
   <label title="Hvor mye nysnø som skal til før en tur regnes som snøfallsutløst">Nysnø fra <input type="number" id="v-terskel" value="2" min="0" max="20" step="0.5"> cm</label>
   <label><input type="checkbox" id="v-feil" checked> Feilrapport</label>
   <span class="sep"></span>
@@ -209,6 +364,7 @@ table.tett td,table.tett th{padding:1.7mm 3mm 1.7mm 0;font-size:9pt}
 <div id="laster"><span class="spinn"></span>Henter grunnlag …</div>
 <div id="feilmelding"></div>
 <div id="rapport"></div>
+<div id="panel"></div>
 <div id="tips"></div>
 
 <script>
@@ -808,23 +964,25 @@ function tegnFaser(b, sesonger) {
 
   h += sesonglengde(b, vist);
 
-  h += '<div class="overstyr">'
-    + '<span class="lbl">Kunstsnø startet</span>'
-    + '<span class="utledet">utledet: ' + (utledet.kunstsno ? kort(utledet.kunstsno) : 'ingen') + '</span>'
-    + '<input type="date" data-overstyr="datoKunstsno" value="' + (o.datoKunstsno || '') + '">'
-    + '<span class="lbl">Naturlig snø i nærområdet</span>'
-    + '<span class="utledet">utledet: ' + (utledet.naturlig ? kort(utledet.naturlig) : 'ingen') + '</span>'
-    + '<input type="date" data-overstyr="datoNaturlig" value="' + (o.datoNaturlig || '') + '">'
-    + '<span class="lbl">Marka kjørbar</span>'
-    + '<span class="utledet">utledet: ' + (utledet.marka ? kort(utledet.marka) : 'ingen') + '</span>'
-    + '<input type="date" data-overstyr="datoMarka" value="' + (o.datoMarka || '') + '">'
-    + '</div>'
-    + '<div class="skrivetikett" style="margin-top:4mm">Kommentar til oppstarten</div>'
+  /* Datoene settes i innstillingspanelet under rapporten, felles for begge
+     mottakerne. Her vises bare hva som gjelder, og hvor det kommer fra. */
+  const bevis = [
+    ['Kunstsnø startet', vist.kunstsno, 'første økt i nærområdet', !!o.datoKunstsno],
+    ['Naturlig snø i nærområdet', vist.naturlig, 'første økt utenfor kunstsnøtraseene', !!o.datoNaturlig],
+    ['Marka kjørbar', vist.marka, 'første økt utenfor nærområdet', !!o.datoMarka]
+  ].map(([navn, d, kilde, manuelt]) => '<tr><td style="color:var(--svak)">' + navn + '</td>'
+    + '<td style="font-weight:600;white-space:nowrap">' + (d ? norsk(d) : '–') + '</td>'
+    + '<td class="smaa">' + (manuelt ? 'satt manuelt' : kilde) + '</td></tr>').join('');
+
+  h += '<div class="stablet" style="margin-top:8mm"><div class="st-tittel">Hvor datoene kommer fra</div>'
+    + '<table class="tett" style="max-width:150mm"><tbody>' + bevis + '</tbody></table></div>'
+    + '<div class="skrivetikett" style="margin-top:5mm">Kommentar til oppstarten</div>'
     + '<div class="skriv" contenteditable="true" data-felt="faseNote" style="min-height:16mm" '
     + 'data-hint="Står en av datoene feil – for eksempel fordi maskina var på verksted – skriv begrunnelsen her.">'
     + esc(o.faseNote || '') + '</div>'
-    + '<div class="kilde">Datoene er utledet av loggen: første registrerte tur per kategori. '
-    + 'Er en dato overstyrt manuelt, står begrunnelsen over.</div>';
+    + '<div class="kilde">Datoene er utledet av loggen: første registrerte økt per kategori. De kan '
+    + 'overstyres i innstillingspanelet under rapporten; da står det «satt manuelt» over, og begrunnelsen '
+    + 'skrives i feltet her.</div>';
   return h;
 }
 
@@ -855,7 +1013,857 @@ function tegnFeil(b) {
   return h;
 }
 
+/* ══ Skiforeningen-rapporten ═══════════════════════════════════════════════
+   Egen avledning fra maskinloggen. NIL-rapporten slår maskin og scooter
+   sammen; her holdes de fra hverandre, fordi Skiforeningen spør om
+   maskindrifta og om den frivillige scooterinnsatsen hver for seg. */
+const SF_FARGER = ['fa', 'fb', 'fc', 'fd'];
+const UKEDAG = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn'];
+/* Mandagen i uka datoen ligger i. Brukes som ukenøkkel overalt i SF-rapporten. */
+const mandag = s => pluss(s, -((dato(s).getUTCDay() + 6) % 7));
+const helgedag = s => dato(s).getUTCDay() % 6 === 0;   // lørdag eller søndag
+const snitt = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+function beregnSF(g, sesong, terskel) {
+  const sp = sesongSpenn(sesong);
+  const loyper = g.loyper || [];
+  const vaer = g.vaer || {};
+  const snoPa = d => { const v = vaer[d]; return v && v.sno != null ? v.sno : 0; };
+  const T = terskel > 0 ? terskel : 0.05;
+  const merkelapp = d => (snoPa(d) >= T || snoPa(pluss(d, -1)) >= T) ? 'nysno'
+    : (snoPa(pluss(d, -2)) >= T ? 'etterarbeid' : 'vedlikehold');
+
+  /* Maskintimer er differanser i timetelleren. En feiltastet tellerstand gir
+     urimelige utslag, så rader over 14 timer holdes utenfor timeregnskapet –
+     men de teller fortsatt som økt, for økta ble jo kjørt. */
+  const rader = tilObjekter(g.maskin)
+    .filter(r => {
+      const d = String(r['Dato'] || '').slice(0, 10);
+      // Testrader fra utviklingen holdes utenfor til de er slettet i arket.
+      return d >= sp.fra && d <= sp.til && !/dummy/i.test(String(r['Merknader'] || ''));
+    })
+    .map(r => {
+      const t = parseFloat(r['Maskintimer']) || 0;
+      return { dato: String(r['Dato']).slice(0, 10), forer: r['Fører'] || '—',
+        timer: (t > 0 && t <= 14) ? t : null, rar: t > 14,
+        maskin: r['Maskin'] || '—', loype: r['Løype'] || '—',
+        nil: erNilLoype(r['Løype'], loyper),
+        avstikkere: r['Avstikkere'] || '', merknader: r['Merknader'] || '' };
+    })
+    .sort((a, b) => a.dato.localeCompare(b.dato));
+
+  const tekst = (g.sesongrapport || {})[sesong] || {};
+  if (!rader.length) return { tom: true, sesong, sp, terskel: T, tekst, loyper, vaer, snoPa, merkelapp };
+
+  /* Døgn og økter */
+  const perDag = {};
+  rader.forEach(r => (perDag[r.dato] || (perDag[r.dato] = [])).push(r));
+  const dager = Object.keys(perDag).sort();
+  const fra = dager[0], til = dager[dager.length - 1];
+  const totDogn = nDager(fra, til) + 1;
+
+  /* Lengste opphold mellom to kjøredager */
+  const opphold = [];
+  for (let i = 0; i < dager.length - 1; i++)
+    opphold.push({ n: nDager(dager[i], dager[i + 1]), fra: dager[i], til: dager[i + 1] });
+  opphold.sort((a, b) => b.n - a.n);
+
+  /* Travleste uke */
+  const perUke = {};
+  rader.forEach(r => { const u = mandag(r.dato); perUke[u] = (perUke[u] || 0) + 1; });
+  const travlestUke = Object.keys(perUke).sort((a, b) => perUke[b] - perUke[a])[0];
+
+  /* Førere, sortert etter antall økter. Fargen er stabil på tvers av sidene. */
+  const antForer = {};
+  rader.forEach(r => antForer[r.forer] = (antForer[r.forer] || 0) + 1);
+  const forere = Object.keys(antForer).sort((a, b) => antForer[b] - antForer[a]);
+  const farge = {};
+  forere.forEach((f, i) => farge[f] = SF_FARGER[i % SF_FARGER.length]);
+
+  /* Faser: samme avledning som NIL-rapporten, så de to rapportene aldri
+     kan vise ulik oppstartsdato for samme sesong. */
+  const ks = kunstsnoSett(loyper);
+  let fKunst = null, fNat = null, fMarka = null, natGrunn = '';
+  rader.forEach(r => {
+    if (r.nil) {
+      if (!fKunst) fKunst = r.dato;
+      const av = String(r.avstikkere || '').split('|').map(x => x.trim()).filter(Boolean);
+      const txt = (r.merknader + ' ' + r.avstikkere).toLowerCase();
+      const treff = av.length
+        ? av.filter(a => !ks[a.toLowerCase()])
+        : TEKSTKATEGORIER.filter(([navn, re]) => re.test(txt) && !ks[navn.toLowerCase()]).map(x => x[0]);
+      if (treff.length && !fNat) { fNat = r.dato; natGrunn = treff.slice(0, 2).join(', '); }
+    } else if (!fMarka) fMarka = r.dato;
+  });
+  const utledet = { kunstsno: fKunst, naturlig: fNat, marka: fMarka, natGrunn: natGrunn };
+  const vist = { kunstsno: tekst.datoKunstsno || fKunst,
+                 naturlig: tekst.datoNaturlig || fNat,
+                 marka: tekst.datoMarka || fMarka };
+
+  const faser = [];
+  if (vist.kunstsno && vist.naturlig && vist.naturlig > vist.kunstsno) {
+    faser.push({ navn: 'Kunstsnø', fra: vist.kunstsno, til: pluss(vist.naturlig, -1), kl: 'f-kunst' });
+    if (vist.marka && vist.marka > vist.naturlig) {
+      faser.push({ navn: 'Naturlig snø i nærområdet', fra: vist.naturlig, til: pluss(vist.marka, -1), kl: 'f-natur' });
+      faser.push({ navn: 'Hele løypenettet', fra: vist.marka, til: til, kl: 'f-marka' });
+    } else faser.push({ navn: 'Naturlig snø', fra: vist.naturlig, til: til, kl: 'f-natur' });
+  } else if (vist.marka && vist.marka > fra) {
+    faser.push({ navn: 'Bare nærområdet', fra: fra, til: pluss(vist.marka, -1), kl: 'f-kunst' });
+    faser.push({ navn: 'Hele løypenettet', fra: vist.marka, til: til, kl: 'f-marka' });
+  } else faser.push({ navn: 'Hele sesongen', fra: fra, til: til, kl: 'f-natur' });
+  faser.forEach(f => f.dogn = nDager(f.fra, f.til) + 1);
+
+  /* Snøfall i sesongen og hvor raskt hvert av dem ble fulgt opp */
+  const sesongdogn = Object.keys(vaer).filter(d => d >= fra && d <= til).sort();
+  const medSno = sesongdogn.filter(d => snoPa(d) >= T);
+  const svar = { 0: 0, 1: 0, sein: 0 }, usvart = [];
+  medSno.forEach(d => {
+    for (let k = 0; k <= 3; k++) if (perDag[pluss(d, k)]) { svar[k <= 1 ? k : 'sein']++; return; }
+    usvart.push(d);
+  });
+
+  /* Stengte strekk hører til sesongen, ikke til løypa – de lagres derfor
+     sammen med fritekstene, og trenger ingen ny kolonne eller ny deploy. */
+  const stengt = Array.isArray(tekst.stengt) ? tekst.stengt : [];
+
+  return { sesong, sp, terskel: T, tekst, loyper, vaer, snoPa, merkelapp,
+    rader, perDag, dager, fra, til, totDogn, opphold, perUke, travlestUke,
+    forere, antForer, farge, utledet, vist, faser, medSno, svar, usvart,
+    sesongSno: Math.round(sesongdogn.reduce((s, d) => s + snoPa(d), 0) * 10) / 10,
+    maksSno: Math.max.apply(null, sesongdogn.map(snoPa).concat([0])),
+    stengt,
+    turer: rader.length,
+    nKjoredager: dager.length,
+    perdag: Math.round(100 * rader.length / dager.length) / 100,
+    helg: rader.filter(r => helgedag(r.dato)).length,
+    rar: rader.filter(r => r.rar).length,
+    timer: Math.round(rader.reduce((s, r) => s + (r.timer || 0), 0)),
+    maskiner: Object.keys(rader.reduce((o, r) => (o[r.maskin] = 1, o), {})).sort(),
+    feilISesong: (g.feil || []).filter(f => f.enhet === 'maskin'
+      && String(f.dato || '').slice(0, 10) >= sp.fra && String(f.dato || '').slice(0, 10) <= sp.til) };
+}
+
+/* ── Sidene ──────────────────────────────────────────── */
+function sfForside(b) {
+  return '<section class="ark"><div class="forside"><div class="tekst">'
+    + '<div class="stempel">Årsrapport · Skiforeningen</div>'
+    + '<h1>Sesongen <b>' + esc(b.sesong) + '</b></h1>'
+    + '<div class="under">Løypekjøring i Sørli<br>Maskin og scooter</div>'
+    + '<div class="fot">Skiforeningen Sørli<br>Generert fra kjøreboka</div>'
+    + '</div><div class="foto" style="background-image:url(' + FOTO1 + ')"></div></div>' + logo() + '</section>';
+}
+
+function sfOppsummert(b) {
+  const kunst = b.faser.find(f => f.kl === 'f-kunst');
+  const kunstDogn = kunst ? kunst.dogn : 0;
+  const lengdeForkl = kunstDogn
+    ? kunstDogn + ' døgn på kunstsnø, ' + (b.totDogn - kunstDogn) + ' med naturlig snø'
+    : kort(b.fra) + ' – ' + kort(b.til);
+
+  const tNaer = b.rader.filter(r => r.timer && r.nil).map(r => r.timer);
+  const tMarka = b.rader.filter(r => r.timer && !r.nil).map(r => r.timer);
+  const snittOmr = [['nærområdet', tNaer], ['marka', tMarka]]
+    .filter(x => x[1].length)
+    .map(x => x[0] + ' ' + nb(Math.round(snitt(x[1]) * 10) / 10) + ' t').join(' · ') || 'ingen gyldige avlesninger';
+  const raskt = b.svar[0] + b.svar[1];
+
+  const tallrad = '<div class="tallrad slank">'
+    + flis(b.totDogn, 'døgn', 'Sesongen varte', lengdeForkl, true)
+    + flis(b.turer, '', 'Økter med maskin', nb(b.perdag) + ' per kjøredag · ' + b.nKjoredager + ' kjøredager')
+    + flis(b.timer, 't', 'Maskintimer', 'snitt per økt: ' + snittOmr)
+    + flis(b.medSno.length, '', 'Snøfall over ' + nb(b.terskel) + ' cm', raskt + ' kjørt opp samme eller neste døgn')
+    + '</div>';
+
+  /* Økter per måned, oktober–mai */
+  const mnd = [9, 10, 11, 0, 1, 2, 3, 4];
+  const tall = {}; mnd.forEach(m => tall[m] = 0);
+  b.rader.forEach(r => { const m = dato(r.dato).getUTCMonth(); if (m in tall) tall[m]++; });
+  const maks = Math.max.apply(null, mnd.map(m => tall[m]).concat([1]));
+  let rut = mnd.map(m => '<div class="mnd-hode">' + MND_KORT[m] + '</div>').join('')
+    + mnd.map(m => '<div class="mnd-c"><i style="height:' + Math.round(100 * tall[m] / maks) + '%"></i>'
+      + '<b>' + (tall[m] || '–') + '</b></div>').join('');
+
+  const o = b.opphold[0];
+  const tu = b.travlestUke;
+  const punkt = [
+    ['Lengste opphold', o ? o.n + ' dager · ' + kort(o.fra) + ' – ' + kort(o.til) : '–'],
+    ['Travleste uke', tu ? b.perUke[tu] + ' økter · uka fra ' + kort(tu) : '–'],
+    ['Maskiner i bruk', b.maskiner.join(', ')],
+    ['Feil meldt', b.feilISesong.length + ' (' + b.feilISesong.filter(f => f.status === 'Ferdig').length + ' lukket)']
+  ].map(([k, v]) => '<tr><td style="color:var(--svak)">' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join('');
+
+  const faseBar = b.faser.map(f => '<div class="' + f.kl + '" style="flex:' + f.dogn + '">'
+    + '<span>' + (f.dogn >= 5 ? f.dogn + ' døgn' : f.dogn) + '</span></div>').join('');
+  const faseRad = b.faser.map(f => '<tr><td><span class="fase-chip ' + f.kl + '"></span>&nbsp; ' + esc(f.navn) + '</td>'
+    + '<td style="color:var(--svak)">' + kort(f.fra) + ' – ' + kort(f.til) + '</td>'
+    + '<td class="n" style="font-weight:600">' + f.dogn + '</td></tr>').join('')
+    + '<tr><td><b>Hele sesongen</b></td><td style="color:var(--svak)">' + kort(b.fra) + ' – ' + kort(b.til)
+    + '</td><td class="n" style="font-weight:600">' + b.totDogn + '</td></tr>';
+
+  const u = b.utledet, t = b.tekst;
+  const bevis = [
+    ['Kunstsnø startet', b.vist.kunstsno, 'første økt i nærområdet', !!t.datoKunstsno],
+    ['Naturlig snø i nærområdet', b.vist.naturlig,
+      u.natGrunn ? 'første økt med ' + u.natGrunn : 'kan ikke utledes', !!t.datoNaturlig],
+    ['Marka kjørbar', b.vist.marka, 'første økt utenfor nærområdet', !!t.datoMarka]
+  ].map(([navn, d, kilde, manuelt]) => '<tr><td style="color:var(--svak)">' + esc(navn) + '</td>'
+    + '<td style="font-weight:600;white-space:nowrap">' + (d ? kort(d) : '–') + '</td>'
+    + '<td class="smaa">' + (manuelt ? 'satt manuelt' : esc(kilde)) + '</td></tr>').join('');
+
+  return '<h2>Kort oppsummert</h2>'
+    + '<p class="ingress">Sesongen ' + esc(b.sesong) + ' varte fra ' + norsk(b.fra) + ' til ' + norsk(b.til) + ' — '
+    + (kunstDogn ? 'de første ' + Math.round(kunstDogn / 7) + ' ukene på kunstsnø alene.'
+                 : 'hele perioden med naturlig snø.') + '</p>'
+    + tallrad
+    + '<div class="st-tittel" style="margin:6mm 0 2.5mm">Økter per måned</div>'
+    + '<div class="mnd-rutenett enkel">' + rut + '</div>'
+    + '<div class="to-kol" style="margin-top:6mm">'
+    + '<div><div class="st-tittel">Sesongen kort fortalt</div>'
+    + '<table class="tett"><tbody>' + punkt + '</tbody></table></div>'
+    + '<div><div class="st-tittel">Sesongens lengde</div>'
+    + '<div class="fase-bar">' + faseBar + '</div>'
+    + '<table class="tett" style="margin-top:2.5mm"><tbody>' + faseRad + '</tbody></table>'
+    + '<table class="tett" style="margin-top:3mm"><tbody>' + bevis + '</tbody></table></div>'
+    + '</div>'
+    + '<div class="kilde">Maskintimer er regnet fra differanser i timetelleren. Rader der differansen er '
+    + 'negativ eller over 14 timer er utelatt som feilavlesning; denne sesongen gjelder det ' + b.rar
+    + ' rader. Kjøredager teller dager med minst én registrert økt. Datoene nederst til høyre kan '
+    + 'overstyres i innstillingspanelet under rapporten.</div>';
+}
+
+function sfForere(b) {
+  const maks = Math.max.apply(null, b.forere.map(f => b.antForer[f]).concat([1]));
+  const tegnforklaring = b.forere.map(f =>
+    '<i><span class="boks ' + b.farge[f] + '"></span>' + esc(f) + '</i>').join('');
+  const stolper = b.forere.map(f => {
+    const n = b.antForer[f];
+    return '<div class="fb-rad"><div class="fb-navn">' + esc(f) + '</div>'
+      + '<div class="fb-spor"><i class="' + b.farge[f] + '" style="width:' + Math.round(100 * n / maks) + '%"></i></div>'
+      + '<div class="fb-tall">' + n + '<span> økter · ' + pst(n, b.turer) + ' %</span></div></div>';
+  }).join('');
+
+  const tabell = b.forere.map(f => {
+    const rr = b.rader.filter(r => r.forer === f);
+    const tt = rr.filter(r => r.timer).map(r => r.timer);
+    const nilN = rr.filter(r => r.nil).length;
+    return '<tr><td><span class="prikk ' + b.farge[f] + '"></span>&nbsp; ' + esc(f) + '</td>'
+      + '<td class="n">' + rr.length + '</td>'
+      + '<td class="n">' + rr.filter(r => helgedag(r.dato)).length + '</td>'
+      + '<td class="n">' + nilN + '</td><td class="n">' + (rr.length - nilN) + '</td>'
+      + '<td class="n">' + (tt.length ? Math.round(tt.reduce((x, y) => x + y, 0)) : '–') + '</td>'
+      + '<td class="n">' + (tt.length ? nb(Math.round(snitt(tt) * 10) / 10) : '–') + '</td></tr>';
+  }).join('');
+
+  /* Hvem kjørte hvilke runder – de fem vanligste, resten samlet */
+  const antLoype = {};
+  b.rader.forEach(r => antLoype[r.loype] = (antLoype[r.loype] || 0) + 1);
+  const hoved = Object.keys(antLoype).sort((a, c) => antLoype[c] - antLoype[a]).slice(0, 5);
+  const grupper = hoved.map(lp => [lp, b.rader.filter(r => r.loype === lp)]);
+  const rest = b.rader.filter(r => hoved.indexOf(r.loype) < 0);
+  if (rest.length) {
+    const n = Object.keys(rest.reduce((o, r) => (o[r.loype] = 1, o), {})).length;
+    grupper.push(['Øvrige runder (' + n + ' stk.)', rest]);
+  }
+  const lrad = grupper.map(([lp, rr]) => {
+    const seg = b.forere.map(f => {
+      const n = rr.filter(r => r.forer === f).length;
+      return n ? '<i class="' + b.farge[f] + '" style="flex:' + n + '">' + n + '</i>' : '';
+    }).join('');
+    return '<div class="lp-rad"><div class="lp-navn">' + esc(lp) + '</div>'
+      + '<div class="lp-spor">' + seg + '</div><div class="lp-ant">' + rr.length + '</div></div>';
+  }).join('');
+
+  return '<h2>Førerkorpset</h2>'
+    + '<p class="ingress">Hvem som har kjørt i ' + esc(b.sesong) + '. Antall økter er det mest robuste målet — '
+    + 'det avhenger ikke av at tellerstander blir tastet riktig.</p>'
+    + '<div style="margin-top:2mm">' + stolper + '</div>'
+    + '<table class="tett" style="margin-top:7mm"><thead><tr><th>Fører</th><th class="n">Økter</th>'
+    + '<th class="n">Herav helg</th><th class="n">Nærområdet</th><th class="n">Marka</th>'
+    + '<th class="n">Maskintimer</th><th class="n">Snitt t/økt</th></tr></thead>'
+    + '<tbody>' + tabell + '</tbody></table>'
+    + '<div class="st-tittel" style="margin:7mm 0 3mm">Hvem kjørte hvilke runder</div>'
+    + '<div class="tegn" style="margin:0 0 3mm">' + tegnforklaring + '</div>'
+    + '<div>' + lrad + '</div>'
+    + '<div class="kilde">Hver registrerte økt telles på den føreren som står oppført i kjøreboka. '
+    + 'Økter der flere kjørte sammen telles på den som registrerte økta.</div>';
+}
+
+/* Månedsrekka sesongen faktisk dekker – brukes av begge kalendersidene */
+function sfMaaneder(b) {
+  const ut = [];
+  let y = parseInt(b.fra.slice(0, 4), 10), m = parseInt(b.fra.slice(5, 7), 10);
+  const y1 = parseInt(b.til.slice(0, 4), 10), m1 = parseInt(b.til.slice(5, 7), 10);
+  while (y < y1 || (y === y1 && m <= m1)) {
+    ut.push([y, m]);
+    if (++m === 13) { m = 1; y++; }
+  }
+  return ut;
+}
+
+/* Felles kalenderoppbygging. celle(iso) gir innholdet i én dagrute. */
+function sfKalender(b, celle) {
+  let h = '';
+  sfMaaneder(b).forEach(([y, m]) => {
+    h += '<div class="kalrad"><div class="mnd">' + MND_NAVN[m - 1] + ' ' + String(y).slice(2) + '</div>';
+    const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let d = 1; d <= 31; d++) {
+      if (d > dim) { h += '<div class="dag tom"></div>'; continue; }
+      const n = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const ud = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      h += '<div class="dag' + (ud === 0 || ud === 6 ? ' helg' : '') + '" data-n="' + n + '">' + celle(n) + '</div>';
+    }
+    h += '</div>';
+  });
+  h += '<div class="dagtall"><span></span>';
+  for (let d = 1; d <= 31; d++) h += '<span>' + (d % 5 === 0 || d === 1 ? d : '') + '</span>';
+  return h + '</div>';
+}
+
+function sfHvorOgNaar(b) {
+  const kal = sfKalender(b, n => {
+    const oo = b.perDag[n];
+    if (!oo) return '';
+    return '<div class="prikker">' + oo.map(o =>
+      '<span class="pr ' + (o.nil ? 'o-naer' : 'o-marka') + '"></span>').join('') + '</div>';
+  });
+
+  const flere = b.dager.filter(d => b.perDag[d].length > 1);
+  const begge = flere.filter(d => b.perDag[d].some(o => o.nil) && b.perDag[d].some(o => !o.nil)).length;
+  const maksOkt = Math.max.apply(null, b.dager.map(d => b.perDag[d].length));
+
+  const tallrad = '<div class="tallrad slank">'
+    + flis(b.turer, '', 'Økter totalt', 'fordelt på ' + b.nKjoredager + ' kjøredager', true)
+    + flis(nb(b.perdag), '', 'Økter per kjøredag', 'flest på ett døgn: ' + maksOkt)
+    + flis(flere.length, '', 'Døgn med flere økter', pst(flere.length, b.nKjoredager) + ' % av kjøredagene')
+    + flis(begge, '', 'Derav begge områder', 'nærområdet og marka samme døgn')
+    + '</div>';
+
+  const un = [0, 0, 0, 0, 0, 0, 0], um = [0, 0, 0, 0, 0, 0, 0];
+  b.rader.forEach(r => { const wd = (dato(r.dato).getUTCDay() + 6) % 7; (r.nil ? un : um)[wd]++; });
+  const umaks = Math.max.apply(null, un.map((v, i) => v + um[i]).concat([1]));
+  let ukerut = '<div class="uke-navn"></div>' + UKEDAG.map(u => '<div class="mnd-hode">' + u + '</div>').join('')
+    + '<div class="uke-navn">Økter</div>';
+  for (let i = 0; i < 7; i++)
+    ukerut += '<div class="uke-c"><em>' + (un[i] + um[i]) + '</em><div class="uke-stolper">'
+      + '<u class="o-naer" style="height:' + Math.round(100 * un[i] / umaks) + '%"></u>'
+      + '<u class="o-marka" style="height:' + Math.round(100 * um[i] / umaks) + '%"></u></div></div>';
+
+  return '<h2>Hvor og når øktene ble kjørt</h2>'
+    + '<p class="ingress">Hver registrering er én økt. Et døgn kan ha flere — særlig når nærområdet '
+    + 'kjøres først og marka etterpå. Kalenderen viser én prikk per økt, farget etter hvor den ble kjørt.</p>'
+    + tallrad
+    + '<div class="kal smal" style="margin-top:6mm">' + kal + '</div>'
+    + '<div class="tegn" style="margin:3mm 0 0">'
+    + '<i><span class="boks" style="background:var(--naer)"></span>Nærområdet / NIL</i>'
+    + '<i><span class="boks" style="background:var(--marka)"></span>Marka</i>'
+    + '<i><span class="boks" style="background:#EEF4FA;border-radius:1px"></span>Helg</i>'
+    + '<i style="color:var(--svak)">Flere prikker over hverandre = flere økter samme døgn</i></div>'
+    + '<div class="st-tittel" style="margin:6mm 0 2mm">Økter per ukedag</div>'
+    + '<div class="uke-rutenett kort">' + ukerut + '</div>'
+    + '<div class="kilde">' + b.helg + ' av sesongens ' + b.turer + ' økter (' + pst(b.helg, b.turer)
+    + ' %) ble kjørt lørdag eller søndag. På ' + flere.length + ' døgn ble det kjørt mer enn én økt, og på '
+    + begge + ' av dem dekket øktene både nærområdet og marka.</div>';
+}
+
+function sfSno(b) {
+  const kat = { nysno: 0, etterarbeid: 0, vedlikehold: 0 };
+  b.rader.forEach(r => kat[b.merkelapp(r.dato)]++);
+  const KAT = [['nysno', 'Nysnøkjøring', 'f-nysno', 'var(--naer)'],
+               ['etterarbeid', 'Etterarbeid', 'f-etter', '#84b9f3'],
+               ['vedlikehold', 'Vedlikehold', 'f-vedl', 'var(--marka)']];
+  const fordel = KAT.filter(k => kat[k[0]]).map(k =>
+    '<div class="' + k[2] + '" style="flex:' + kat[k[0]] + '">'
+    + '<span class="v">' + pst(kat[k[0]], b.turer) + ' %</span></div>').join('');
+  const fordelTekst = KAT.filter(k => kat[k[0]]).map(k =>
+    '<div><span class="chip" style="background:' + k[3] + '"></span><b>' + k[1] + '</b>'
+    + '<span class="n">' + kat[k[0]] + ' økter</span></div>').join('');
+
+  const maks = Math.max(b.maksSno, 1);
+  const kal = sfKalender(b, n => {
+    const s = b.snoPa(n);
+    let c = '';
+    if (s > 0) c += '<div class="snostolpe' + (s < b.terskel ? ' liten' : '') + '" style="height:'
+      + Math.round(Math.min(100, 100 * s / maks)) + '%"></div>';
+    const oo = b.perDag[n];
+    if (oo) c += '<div class="prikker">'
+      + ('<span class="pr k-' + b.merkelapp(n) + '"></span>').repeat(oo.length) + '</div>';
+    return c;
+  });
+
+  const p = n => b.medSno.length ? pst(n, b.medSno.length) : 0;
+  const rad = (navn, n) => '<tr><td style="color:var(--svak)">' + navn + '</td>'
+    + '<td class="n" style="font-weight:600;width:14mm">' + n + '</td>'
+    + '<td class="n" style="color:var(--svak);width:16mm">' + p(n) + ' %</td></tr>';
+
+  return '<div class="snoside"><h2>Snøfall og vedlikehold</h2>'
+    + '<p class="ingress">Hver økt er merket etter snøforholdene. Kom det ' + nb(b.terskel) + ' cm eller mer '
+    + 'samme eller forrige døgn, er økta <b>nysnøkjøring</b>. To døgn etter er <b>etterarbeid</b>. '
+    + 'Resten er <b>vedlikehold</b> — kjøring for å rette opp slitasje fra brukerne.</p>'
+    + '<div class="fordel">' + fordel + '</div>'
+    + '<div class="fordel-tekst">' + fordelTekst + '</div>'
+    + '<div class="kal smal" style="margin-top:5mm">' + kal + '</div>'
+    + '<div class="tegn" style="margin:3mm 0 0"><i><span class="stolpe"></span>Snøfall per døgn</i>'
+    + '<i style="color:var(--svak)">Blek stolpe: under ' + nb(b.terskel) + ' cm</i>'
+    + '<i style="color:var(--svak)">Prikkene har samme farger som bjelken over</i></div>'
+    + '<div class="to-kol" style="margin-top:5mm">'
+    + '<div><div class="st-tittel" style="margin:0 0 2mm">Snøen i sesongen</div><table class="tett"><tbody>'
+    + '<tr><td style="color:var(--svak)">Snø i sesongen</td><td style="font-weight:600">'
+    + nb(b.sesongSno) + ' cm</td></tr>'
+    + '<tr><td style="color:var(--svak)">Døgn med ' + nb(b.terskel) + ' cm eller mer</td>'
+    + '<td style="font-weight:600">' + b.medSno.length + '</td></tr>'
+    + '<tr><td style="color:var(--svak)">Største snøfall på ett døgn</td>'
+    + '<td style="font-weight:600">' + nb(Math.round(b.maksSno * 10) / 10) + ' cm</td></tr>'
+    + '</tbody></table></div>'
+    + '<div><div class="st-tittel" style="margin:0 0 2mm">Hvor raskt de ' + b.medSno.length
+    + ' snøfallene ble kjørt opp</div><table class="tett"><tbody>'
+    + rad('Samme døgn', b.svar[0]) + rad('Døgnet etter', b.svar[1])
+    + rad('To eller tre døgn etter', b.svar.sein) + rad('Ikke kjørt opp innen tre døgn', b.usvart.length)
+    + '</tbody></table><p class="smaa" style="margin-top:2.5mm">Radene utelukker hverandre og summerer '
+    + 'seg til ' + b.medSno.length + '.</p></div></div>'
+    + '<div class="kilde">Snødata er døgnvis nysnø for Sørli fra værarkivet. Arkivet oppgir ett tall per '
+    + 'døgn, ikke klokkeslett, så oppfølging måles i døgn — «samme døgn» kan være alt fra noen timer til '
+    + 'et drøyt døgn etter at snøen falt. Terskelen på ' + nb(b.terskel) + ' cm settes i verktøylinja. '
+    + (b.usvart.length
+        ? b.usvart.length + ' snøfall ble ikke kjørt opp innen tre døgn: '
+          + b.usvart.map(d => norsk(d) + ' (' + nb(Math.round(b.snoPa(d) * 10) / 10) + ' cm)').join(', ') + '.'
+        : 'Alle snøfall over terskelen ble kjørt opp innen tre døgn.')
+    + '</div></div>';
+}
+
+function sfHelg(b) {
+  /* Forberedelsesvinduet er torsdag, fredag og lørdag. En helg er «fullt
+     forberedt» når både nærområdet og marka er kjørt i det vinduet. */
+  const lordager = [];
+  for (let d = b.fra; d <= b.til; d = pluss(d, 1)) if (dato(d).getUTCDay() === 6) lordager.push(d);
+  const RADER = [[-2, 'Tor'], [-1, 'Fre'], [0, 'Lør'], [1, 'Søn']];
+
+  const helger = lordager.map(L => {
+    const celler = {};
+    RADER.forEach(([off, navn]) => celler[navn] = b.perDag[pluss(L, off)] || []);
+    const vindu = RADER.filter(x => x[0] <= 0).reduce((a, x) => a.concat(celler[x[1]]), []);
+    const harNaer = vindu.some(o => o.nil), harMarka = vindu.some(o => !o.nil);
+    let drift = false;
+    for (let k = 1; k <= 10 && !drift; k++) if (b.perDag[pluss(L, -k)]) drift = true;
+    const status = !drift ? 'ute' : (harNaer && harMarka) ? 'full' : (harNaer || harMarka) ? 'del' : 'tom';
+    return { lor: L, celler, status, drift, harNaer };
+  });
+
+  const drift = helger.filter(h => h.drift);
+  const full = drift.filter(h => h.status === 'full');
+  const delv = drift.filter(h => h.status === 'del');
+  const lor = drift.filter(h => h.celler['Lør'].length);
+  const tor = drift.filter(h => h.celler['Tor'].length);
+  const av = n => n + '<small> av ' + drift.length + '</small>';
+
+  const tallrad = '<div class="tallrad slank">'
+    + flis(av(full.length), '', 'Helger fullt forberedt', 'både nærområdet og marka tor–lør', true)
+    + flis(av(lor.length), '', 'Kjørt på selve lørdagen', 'ferskest mulig underlag')
+    + flis(av(tor.length), '', 'Startet allerede torsdag', 'forberedelsene i gang før helga')
+    + flis(av(delv.length), '', 'Bare ett område', 'nærområdet eller marka, ikke begge')
+    + '</div>';
+
+  let hode = '<div class="hb-navn"></div>' + helger.map(h =>
+    '<div class="hb-hode' + (h.status === 'ute' ? ' ute' : '') + '">'
+    + dato(h.lor).getUTCDate() + '.' + (dato(h.lor).getUTCMonth() + 1) + '</div>').join('');
+  let kropp = '';
+  RADER.forEach(([off, navn]) => {
+    kropp += '<div class="hb-navn">' + navn + '</div>';
+    helger.forEach(h => {
+      const kl = 'hb-c' + (h.status === 'ute' ? ' ute' : off === 1 ? ' etter' : '');
+      kropp += '<div class="' + kl + '">' + h.celler[navn].map(o =>
+        '<span class="hb-pr ' + (o.nil ? 'o-naer' : 'o-marka') + '"></span>').join('') + '</div>';
+    });
+  });
+
+  /* Lista må holde seg innenfor arket. En snøfattig sesong kan ha langt flere
+     mangelhelger enn det er plass til, så den kuttes og resten summeres. */
+  const MAKS_MANGLER = 10;
+  const alle = drift.filter(h => h.status !== 'full');
+  const mangler = alle.slice(0, MAKS_MANGLER).map(h => {
+    const tekst = h.status === 'del' ? 'bare ' + (h.harNaer ? 'nærområdet' : 'marka') : 'ingen kjøring';
+    let sn = 0;
+    for (let k = 0; k <= 6; k++) sn += b.snoPa(pluss(h.lor, -k));
+    return '<li><b>' + kort(h.lor) + '</b> — ' + tekst
+      + ' <span>' + nb(Math.round(sn * 10) / 10) + ' cm</span></li>';
+  }).join('')
+    + (alle.length > MAKS_MANGLER
+        ? '<li style="color:var(--svak)">… og ' + (alle.length - MAKS_MANGLER) + ' helger til</li>' : '')
+    || '<li style="color:var(--svak)">Alle helger med løypenett i drift var fullt forberedt.</li>';
+
+  return '<h2>Klar til helg</h2>'
+    + '<p class="ingress">Helgene er når løypene brukes mest. Forberedelsene starter gjerne torsdag og '
+    + 'fortsetter fredag og lørdag. Rutenettet viser hver helg i sesongen og hva som ble kjørt i de '
+    + 'døgnene — én prikk per økt.</p>'
+    + tallrad
+    + '<div class="hb-rutenett" style="margin-top:7mm;--hb:' + helger.length + '">' + hode + kropp + '</div>'
+    + '<div class="tegn" style="margin-top:3mm">'
+    + '<i><span class="boks" style="background:var(--naer)"></span>Nærområdet / NIL</i>'
+    + '<i><span class="boks" style="background:var(--marka)"></span>Marka</i>'
+    + '<i><span class="boks" style="background:#E6ECF3;border-radius:1px"></span>Løypenettet ute av drift</i>'
+    + '<i style="color:var(--svak)">Søndagsraden er med som kontroll, ikke som forberedelse</i></div>'
+    + '<div class="to-kol" style="margin-top:6mm">'
+    + '<div><div class="st-tittel">Helger uten full forberedelse (' + (drift.length - full.length) + ')</div>'
+    + '<ul class="mangelliste">' + mangler + '</ul></div>'
+    + '<div><div class="st-tittel">Hvordan dette leses</div>'
+    + '<p class="smaa" style="line-height:1.65">En helg regnes som fullt forberedt når både nærområdet og '
+    + 'marka er kjørt i løpet av torsdag, fredag eller lørdag. Det er et strengt krav: en helg der marka '
+    + 'ble kjørt onsdag og nærområdet lørdag teller ikke som full, selv om begge deler var i orden.<br><br>'
+    + 'Tallet bakerst i lista til venstre er snøen som falt uka før. Det skiller helger der forberedelse '
+    + 'ikke var nødvendig fra helger der den uteble.</p></div></div>'
+    + '<div class="kilde">Sesongen hadde ' + helger.length + ' helger, hvorav ' + drift.length
+    + ' med løypenett i drift — altså minst én økt i løpet av de ti foregående døgnene. De '
+    + (helger.length - drift.length) + ' øvrige falt i perioder uten snø og er holdt utenfor regnestykket. '
+    + 'Nattøkter havner på datoen de registreres; sluttidspunktet i loggen viser når de faktisk ble '
+    + 'avsluttet.</div>';
+}
+
+/* Er uka som starter på mandagen u innenfor stengingens periode? */
+function stengtIUke(x, u) {
+  const slutt = pluss(u, 6);
+  if (x.fra && slutt < x.fra) return false;
+  if (x.til && u > x.til) return false;
+  return true;
+}
+function stengtPeriode(x) {
+  if (!x.fra && !x.til) return 'hele sesongen';
+  return (x.fra ? norsk(x.fra) : 'sesongstart') + ' – ' + (x.til ? norsk(x.til) : 'sesongslutt');
+}
+
+function sfStrekk(b) {
+  const helt = {}, delvis = {};
+  b.stengt.forEach(x => {
+    if (x.avstikker) (delvis[x.loype] || (delvis[x.loype] = [])).push(x);
+    else helt[x.loype] = x;
+  });
+
+  const navn = b.loyper.map(l => l.navn);
+  b.rader.forEach(r => { if (navn.indexOf(r.loype) < 0) navn.push(r.loype); });
+
+  const uker = [];
+  for (let u = mandag(b.fra); u <= b.til; u = pluss(u, 7)) uker.push(u);
+
+  const perLp = {}, sistLp = {};
+  b.rader.forEach(r => {
+    const c = perLp[r.loype] || (perLp[r.loype] = {});
+    const u = mandag(r.dato);
+    c[u] = (c[u] || 0) + 1;
+    if (!sistLp[r.loype] || r.dato > sistLp[r.loype]) sistLp[r.loype] = r.dato;
+  });
+  let maksC = 1;
+  Object.keys(perLp).forEach(lp => Object.keys(perLp[lp]).forEach(u => maksC = Math.max(maksC, perLp[lp][u])));
+  const niva = n => n ? Math.min(4, 1 + Math.floor(3 * (n - 1) / Math.max(1, maksC - 1))) : 0;
+
+  let hode = '<div class="sg-navn"></div>'
+    + uker.map(u => '<div class="sg-hode">' + dato(u).getUTCDate() + '.' + (dato(u).getUTCMonth() + 1) + '</div>').join('')
+    + '<div class="sg-hode">Økter</div><div class="sg-hode">Sist</div>';
+
+  let kropp = '';
+  navn.forEach(lp => {
+    const c = perLp[lp] || {};
+    const tot = Object.keys(c).reduce((s, u) => s + c[u], 0);
+    const h = helt[lp], d = delvis[lp] || [];
+    const merke = h ? '<span class="sg-merke helt">stengt</span>'
+      : d.length ? '<span class="sg-merke delvis">delvis</span>' : '';
+    kropp += '<div class="sg-navn">' + esc(lp) + merke + '</div>';
+    uker.forEach(u => {
+      const n = c[u] || 0;
+      kropp += (h && stengtIUke(h, u)) ? '<div class="sg-c stengt"></div>'
+        : '<div class="sg-c n' + niva(n) + '">' + (n || '') + '</div>';
+    });
+    const s = sistLp[lp];
+    kropp += '<div class="sg-tot">' + (tot || '–') + '</div>'
+      + '<div class="sg-sist">' + (s ? dato(s).getUTCDate() + '.' + (dato(s).getUTCMonth() + 1) : '–') + '</div>';
+    /* Stengte avstikkere får egen, innrykket rad. De nuller ikke ut runden:
+       runden ble jo kjørt, bare uten den grenen. */
+    d.forEach(x => {
+      kropp += '<div class="sg-navn under">↳ ' + esc(x.avstikker) + '<span class="sg-merke helt">stengt</span></div>';
+      uker.forEach(u => kropp += stengtIUke(x, u) ? '<div class="sg-c stengt"></div>' : '<div class="sg-c apen"></div>');
+      kropp += '<div class="sg-tot">–</div><div class="sg-sist">–</div>';
+    });
+  });
+
+  const stengtRad = b.stengt.map(x =>
+    '<tr><td style="white-space:nowrap"><b>' + esc(x.avstikker || x.loype || '–') + '</b>'
+    + (x.avstikker ? '<br><span class="smaa">i ' + esc(x.loype) + '</span>' : '')
+    + '</td><td>' + esc(x.grunn || '–') + '</td><td>' + esc(stengtPeriode(x)) + '</td></tr>').join('')
+    || '<tr><td colspan="3" style="color:var(--svak)">Ingen strekk var stengt denne sesongen.</td></tr>';
+
+  const oppRad = b.opphold.slice(0, 3).map(o =>
+    '<tr><td class="n" style="width:21mm;font-weight:600;white-space:nowrap">' + o.n + ' dager</td>'
+    + '<td>' + norsk(o.fra) + ' → ' + norsk(o.til) + '</td></tr>').join('');
+  const nokRad = [
+    ['Kjøredager', b.nKjoredager + ' av ' + b.totDogn + ' dager i sesongen'],
+    ['Økter per kjøredag', nb(b.perdag)],
+    ['Travleste uke', (b.travlestUke ? b.perUke[b.travlestUke] : 0) + ' økter'],
+    ['Økter i helg', b.helg + ' av ' + b.turer + ' (' + pst(b.helg, b.turer) + ' %)']
+  ].map(([k, v]) => '<tr><td style="color:var(--svak)">' + esc(k) + '</td>'
+    + '<td style="font-weight:600">' + esc(v) + '</td></tr>').join('');
+
+  return '<h2>Strekk for strekk</h2>'
+    + '<p class="ingress">Hvert strekk i løypenettet, uke for uke gjennom sesongen. Tallet i ruta er antall '
+    + 'økter den uka. Stengte strekk er skravert i den perioden de var stengt — en runde med bare én gren '
+    + 'stengt merkes <b>delvis</b> og beholder sine økter.</p>'
+    + '<div class="sg-rutenett" style="--sg:' + uker.length + '">' + hode + kropp + '</div>'
+    + '<div class="tegn" style="margin-top:4mm">'
+    + '<i><span class="boks n1"></span><span class="boks n2"></span><span class="boks n4"></span>'
+    + '&nbsp;Få → mange økter</i><i><span class="boks stengt"></span>Stengt i perioden</i></div>'
+    + '<div class="to-kol" style="margin-top:7mm">'
+    + '<div><div class="st-tittel">Stengte strekk</div>'
+    + '<table class="tett"><thead><tr><th>Strekk</th><th>Årsak</th><th>Periode</th></tr></thead>'
+    + '<tbody>' + stengtRad + '</tbody></table>'
+    + '<p class="smaa" style="margin-top:3mm">Velges i innstillingspanelet under rapporten, per runde eller '
+    + 'per avstikker, med egen periode. Lagres på sesongen, så en stenging i år ikke følger med til neste.</p></div>'
+    + '<div><div class="st-tittel">Lengste opphold uten kjøring</div>'
+    + '<table class="tett"><tbody>' + oppRad + '</tbody></table>'
+    + '<table class="tett" style="margin-top:4mm"><tbody>' + nokRad + '</tbody></table></div></div>'
+    + '<div class="kilde">Rutenettet bygger på løypefeltet i kjøreboka. Stengingen er registrert av dere, '
+    + 'ikke avledet fra loggen: at en avstikker er merket stengt betyr at den var det, ikke at kjøreboka '
+    + 'beviser at den sto urørt. Åpne avstikkere får egne rader så snart de registreres strukturert på '
+    + 'hver økt.</div>';
+}
+
+function sfScooter(g, b) {
+  const rader = tilObjekter(g.scooter)
+    .filter(r => { const d = String(r['Dato'] || '').slice(0, 10); return d >= b.sp.fra && d <= b.sp.til; })
+    .map(r => ({ dato: String(r['Dato']).slice(0, 10), sjafor: r['Sjåfør'] || '—',
+      tid: parseFloat(r['TidBrukt']) || 0,
+      // NIL og Bensin legges først til som kolonner når en tur lagres med dem
+      nil: String(r['NIL'] || '') === 'Ja',
+      sno: String(r['SnøLav'] || '') !== '', fore: String(r['Føreforhold'] || '') !== '' }));
+  if (!rader.length) return '';
+
+  const tot = rader.length;
+  const timer = Math.round(rader.reduce((s, o) => s + o.tid, 0));
+  const folk = {};
+  rader.forEach(o => folk[o.sjafor] = (folk[o.sjafor] || 0) + 1);
+  const navn = Object.keys(folk).sort((a, c) => folk[c] - folk[a]);
+  const nil = rader.filter(o => o.nil).length;
+  const helg = rader.filter(o => helgedag(o.dato)).length;
+  const dgr = Object.keys(rader.reduce((o, r) => (o[r.dato] = 1, o), {})).length;
+
+  const tallrad = '<div class="tallrad">'
+    + flis(tot, '', 'Økter med scooter', dgr + ' ulike dager', true)
+    + flis(timer, 't', 'Timer i sporet', 'snitt ' + nb(Math.round(10 * timer / tot) / 10) + ' t per økt')
+    + flis(navn.length, '', 'Frivillige sjåfører', nb(Math.round(10 * tot / navn.length) / 10) + ' økter hver i snitt')
+    + flis(pst(nil, tot), '%', 'Av øktene i nærområdet', nil + ' av ' + tot + ' økter')
+    + '</div>';
+
+  const maks = Math.max.apply(null, navn.map(n => folk[n]));
+  const fv = navn.map(n => {
+    const t = Math.round(rader.filter(o => o.sjafor === n).reduce((s, o) => s + o.tid, 0));
+    return '<div class="fv-rad"><div class="fv-navn">' + esc(n) + '</div>'
+      + '<div class="fv-spor"><i style="width:' + Math.round(100 * folk[n] / maks) + '%"></i></div>'
+      + '<div class="fv-tall">' + folk[n] + '<span> økter · ' + t + ' t</span></div></div>';
+  }).join('');
+
+  const MR = [11, 0, 1, 2, 3];
+  const mt = {}; MR.forEach(m => mt[m] = 0);
+  rader.forEach(o => { const m = dato(o.dato).getUTCMonth(); if (m in mt) mt[m]++; });
+  const mmaks = Math.max.apply(null, MR.map(m => mt[m]).concat([1]));
+  const mnd = MR.map(m => '<div class="mnd-hode">' + MND_KORT[m] + '</div>').join('')
+    + MR.map(m => '<div class="mnd-c"><i style="height:' + Math.round(100 * mt[m] / mmaks) + '%"></i>'
+      + '<b>' + (mt[m] || '–') + '</b></div>').join('');
+
+  return '<h2>Scooterkjøring og frivillig innsats</h2>'
+    + '<p class="ingress">Scooterkjøringen gjøres av frivillige og telles i økter med tidsbruk, ikke i '
+    + 'maskintimer. Sjåførene registrerer også snødybde og føreforhold, som er grunnlaget for løypemeldingen.</p>'
+    + tallrad
+    + '<div class="to-kol" style="margin-top:9mm">'
+    + '<div><div class="st-tittel">Økter per frivillig</div>' + fv + '</div>'
+    + '<div><div class="st-tittel">Når det kjøres</div>'
+    + '<div class="mnd-rutenett enkel" style="grid-template-columns:repeat(5,1fr)">' + mnd + '</div>'
+    + '<table class="tett" style="margin-top:5mm"><tbody>'
+    + '<tr><td style="color:var(--svak)">Økter i helg</td><td style="font-weight:600">'
+    + helg + ' av ' + tot + ' (' + pst(helg, tot) + ' %)</td></tr>'
+    + '<tr><td style="color:var(--svak)">Snødybde registrert</td><td style="font-weight:600">'
+    + rader.filter(o => o.sno).length + ' av ' + tot + ' økter</td></tr>'
+    + '<tr><td style="color:var(--svak)">Føreforhold registrert</td><td style="font-weight:600">'
+    + rader.filter(o => o.fore).length + ' av ' + tot + ' økter</td></tr>'
+    + '</tbody></table></div></div>'
+    + '<div class="kilde">Økter uten registrert tidsbruk teller som økt, men ikke i timene. Kolonnene for '
+    + 'nærområdet og bensin finnes først etter at den første scooterturen er lagret, og rapporten tåler '
+    + 'at de mangler.</div>';
+}
+
+function sfMaskin(g, b) {
+  const MERKE = { 'Ny': 's-ny', 'Påbegynt': 's-pa', 'Ferdig': 's-fe' };
+  const frad = b.feilISesong.slice().sort((a, c) => String(c.dato).localeCompare(String(a.dato))).map(f => {
+    // Lukket-datoen gjelder bare feil som faktisk er satt til Ferdig
+    const sd = String(f.statusDato || '');
+    const lukket = (f.status === 'Ferdig' && sd && sd !== '-') ? sd : '–';
+    return '<tr><td>' + esc(f.dato || '–') + '</td><td>' + esc(f.forer || '–') + '</td>'
+      + '<td>' + esc(f.beskrivelse || '–') + '</td>'
+      + '<td><span class="stat-merk ' + (MERKE[f.status] || 's-pa') + '">' + esc(f.status || '–') + '</span></td>'
+      + '<td>' + esc(lukket) + '</td></tr>';
+  }).join('') || '<tr><td colspan="5" style="color:var(--svak)">Ingen feil meldt denne sesongen.</td></tr>';
+
+  const srad = (g.service || []).slice()
+    .sort((a, c) => String(c.dato || '').localeCompare(String(a.dato || ''))).slice(0, 5)
+    .map(s => '<tr><td>' + esc(s.dato || '–') + '</td><td>' + esc(s.maskin || '–') + '</td>'
+      + '<td>' + esc(s.type || '–') + '</td>'
+      + '<td>' + esc(s.utfortAv || s.utfortAvFritekst || '–') + '</td>'
+      + '<td class="n">' + esc(s.timerstand == null ? '–' : s.timerstand) + '</td></tr>').join('')
+    || '<tr><td colspan="5" style="color:var(--svak)">Ingen service registrert.</td></tr>';
+
+  return '<h2>Maskin, feil og service</h2>'
+    + '<p class="ingress">Alle feil meldt i kjøreboka denne sesongen, med hvem som meldte og når de ble lukket.</p>'
+    + '<table class="tett"><thead><tr><th>Meldt</th><th>Av</th><th>Beskrivelse</th>'
+    + '<th>Status</th><th>Lukket</th></tr></thead><tbody>' + frad + '</tbody></table>'
+    + '<div class="st-tittel" style="margin:8mm 0 3mm">Siste service</div>'
+    + '<table class="tett"><thead><tr><th>Dato</th><th>Maskin</th><th>Type</th><th>Utført av</th>'
+    + '<th class="n">Timestand</th></tr></thead><tbody>' + srad + '</tbody></table>'
+    + '<div class="notis" style="margin-top:auto"><b>Om utbedringstid:</b> «Lukket» viser datoen statusen '
+    + 'ble satt til Ferdig. Står det «–», er feilen ennå ikke lukket. Rapporten anslår aldri en dato som '
+    + 'ikke finnes i loggen.</div>';
+}
+
+function sfErfaringer(b) {
+  return '<h2>Erfaringer fra sesongen</h2>'
+    + '<p class="ingress">Fylles ut før rapporten sendes. Teksten lagres på sesongen og hentes fram igjen '
+    + 'neste gang rapporten genereres.</p>'
+    + '<div class="to-kol" style="flex:1">'
+    + '<div style="display:flex;flex-direction:column;gap:5mm">'
+    + felt('sfGodt', 'Det som fungerte', 'Hva gikk bra i sesongen — utstyr, rutiner, samarbeid?', b)
+    + felt('sfUtfordringer', 'Utfordringer', 'Snøforhold, maskinhavari, bemanning, tidspress …', b)
+    + '</div><div style="display:flex;flex-direction:column;gap:5mm">'
+    + felt('sfBemanning', 'Bemanning og avløser', 'Hvordan har førerkorpset fungert? Behov framover?', b)
+    + felt('sfNeste', 'Til neste sesong', 'Konkrete forslag til Skiforeningen', b)
+    + '</div></div>'
+    + '<div class="kilde">Fritekst lagres automatisk mens du skriver.</div>';
+}
+
+function sfBakside() {
+  return '<section class="ark"><div class="forside">'
+    + '<div class="foto" style="background-image:url(' + FOTO2 + ')"></div>'
+    + '<div class="tekst" style="padding-top:40mm"><div class="stempel">Skiforeningen Sørli</div>'
+    + '<h1>Takk for<br><b>sesongen</b></h1>'
+    + '<div class="under">Rapporten er generert fra kjøreboka.<br>Alle tall kan spores tilbake til enkeltøkter.</div>'
+    + '<div class="fot">thopette.github.io/SF</div></div></div>' + logo() + '</section>';
+}
+
+function tegnSF(b, g) {
+  if (b.tom) return ark('<h2>Ingen kjøring registrert</h2>'
+    + '<p class="ingress">Sesongen ' + esc(b.sesong) + ' har ingen økter i maskinloggen ennå. '
+    + 'Rapporten fylles ut av seg selv så snart den første turen er registrert.</p>', 1);
+  const ut = [sfForside(b)];
+  let side = 1;
+  ut.push(ark(sfOppsummert(b), ++side));
+  ut.push(ark(sfForere(b), ++side));
+  ut.push(ark(sfHvorOgNaar(b), ++side));
+  ut.push(ark(sfSno(b), ++side));
+  ut.push(ark(sfHelg(b), ++side));
+  ut.push(ark(sfStrekk(b), ++side));
+  const sc = sfScooter(g, b);
+  if (sc) ut.push(ark(sc, ++side));
+  ut.push(ark(sfMaskin(g, b), ++side));
+  ut.push(ark(sfErfaringer(b), ++side));
+  ut.push(sfBakside());
+  return ut.join('');
+}
+
+/* ══ Innstillingspanel ═════════════════════════════════════════════════════
+   Alt som må settes for hånd bor her, ikke på arkene: de tre oppstartsdatoene
+   og hvilke strekk som var stengt. Panelet vises bare på skjerm, og er felles
+   for begge mottakerne, så en dato aldri kan stå ulikt i de to rapportene.
+   Alt lagres som felt på sesongen – ingen nye kolonner, ingen ny deploy. */
+let STENGT = [], STENGT_SESONG = null;
+
+function stengtIndeks(loype, avstikker) {
+  return STENGT.findIndex(x => x.loype === loype && (x.avstikker || '') === (avstikker || ''));
+}
+
+function tegnPanel(utledet) {
+  const loyper = (GRUNNLAG.loyper || []);
+  let liste = loyper.map(l => {
+    const hel = stengtIndeks(l.navn, '') >= 0;
+    const av = l.avstikkere || [];
+    const stengteAv = av.filter(a => stengtIndeks(l.navn, a) >= 0);
+    const paa = hel || stengteAv.length;
+
+    const chips = av.length
+      ? '<div class="vg-avstikkere">' + av.map(a =>
+          '<label class="vg-av' + (stengtIndeks(l.navn, a) >= 0 ? ' på' : '') + '" data-lp="' + esc(l.navn)
+          + '" data-av="' + esc(a) + '"><span class="vg-boks">'
+          + (stengtIndeks(l.navn, a) >= 0 ? '✓' : '') + '</span>' + esc(a) + '</label>').join('') + '</div>'
+      : '<div class="vg-ingen">ingen avstikkere definert</div>';
+
+    /* Hver stenging har sin egen årsak og periode – en tømmerdrift i januar
+       og en i mars er ikke samme sak. */
+    const detaljer = STENGT.filter(x => x.loype === l.navn).map(x => {
+      const merk = x.avstikker ? 'Avstikker: ' + esc(x.avstikker) : 'Hele runden';
+      return '<div class="vg-detalj" data-lp="' + esc(l.navn) + '" data-av="' + esc(x.avstikker || '') + '">'
+        + '<label style="justify-content:flex-end;padding-bottom:1mm">' + merk + '</label>'
+        + '<label>Årsak<input data-sfelt="grunn" value="' + esc(x.grunn || '') + '" placeholder="f.eks. tømmerdrift"></label>'
+        + '<label>Fra<input type="date" data-sfelt="fra" value="' + esc(x.fra || '') + '"></label>'
+        + '<label>Til<input type="date" data-sfelt="til" value="' + esc(x.til || '') + '"></label></div>';
+    }).join('');
+
+    return '<div class="vg-rad' + (paa ? ' på' : '') + '">'
+      + '<div class="vg-topp"><label class="vg-hel" data-lp="' + esc(l.navn) + '" data-av="">'
+      + '<span class="vg-boks">' + (hel ? '✓' : '') + '</span><b>' + esc(l.navn) + '</b>'
+      + '<span class="vg-hint">hele runden</span></label>'
+      + (paa ? '<span class="vg-status">' + (hel ? 'Stengt' : 'Delvis stengt') + '</span>' : '')
+      + '</div>' + chips + detaljer + '</div>';
+  }).join('');
+  if (!liste) liste = '<p class="vg-ingen" style="padding:0">Ingen løyper er definert i oppsettet ennå.</p>';
+
+  const d = (felt, etikett, verdi, utl) =>
+    '<label>' + etikett + '<span class="vg-utledet">'
+    + (utl ? 'utledet: ' + kort(utl) : 'kan ikke utledes') + '</span>'
+    + '<input type="date" data-overstyr="' + felt + '" value="' + esc(verdi || '') + '"></label>';
+  const t = (VALGT_B && VALGT_B.tekst) || {};
+
+  document.getElementById('panel').innerHTML = '<section class="panel">'
+    + '<h3>Datoer som settes manuelt</h3>'
+    + '<p>Utledes fra loggen når det går, men kan overstyres. Overstyrt dato vinner, og begrunnelsen '
+    + 'skrives i fritekstfeltet på sesongsiden. Datoene gjelder begge rapportene.</p>'
+    + '<div class="vg-datoer">'
+    + d('datoKunstsno', 'Kunstsnø startet', t.datoKunstsno, utledet.kunstsno)
+    + d('datoNaturlig', 'Naturlig snø i nærområdet', t.datoNaturlig, utledet.naturlig)
+    + d('datoMarka', 'Marka kjørbar', t.datoMarka, utledet.marka)
+    + '</div>'
+    + '<h3 style="margin-top:9mm">Stengte strekk</h3>'
+    + '<p>Hak av hele runden, eller enkeltavstikkere, og sett årsak og periode. Tom periode betyr hele '
+    + 'sesongen. En stengt avstikker nuller ikke ut runden — runden ble jo kjørt, bare uten den grenen.</p>'
+    + '<div class="vg-liste">' + liste + '</div>'
+    + '<p class="vg-json">Lagres som <code>{"stengt": [ … ]}</code> på sesongen, sammen med fritekstene. '
+    + 'En stenging i år følger ikke med til neste sesong.</p></section>';
+
+  koblePanel();
+}
+
+function koblePanel() {
+  document.querySelectorAll('.vg-hel, .vg-av').forEach(e => {
+    e.addEventListener('click', ev => {
+      ev.preventDefault();
+      const lp = e.dataset.lp, av = e.dataset.av || '';
+      const i = stengtIndeks(lp, av);
+      if (i >= 0) STENGT.splice(i, 1);
+      else STENGT.push(av ? { loype: lp, avstikker: av } : { loype: lp });
+      lagreTekst();
+      tegn();
+    });
+  });
+  document.querySelectorAll('.vg-detalj input').forEach(e => {
+    const rad = e.closest('.vg-detalj');
+    const skriv = () => {
+      const i = stengtIndeks(rad.dataset.lp, rad.dataset.av);
+      if (i < 0) return;
+      const v = e.value.trim();
+      if (v) STENGT[i][e.dataset.sfelt] = v; else delete STENGT[i][e.dataset.sfelt];
+    };
+    e.addEventListener('input', () => { skriv(); planleggLagring(); });
+    e.addEventListener('change', () => { skriv(); lagreTekst(); tegn(); });
+  });
+  document.querySelectorAll('#panel [data-overstyr]').forEach(e =>
+    e.addEventListener('change', () => { lagreTekst(); tegn(); }));
+}
+
 /* ── Lagring av fritekst og overstyringer ─────────────── */
+/* De to rapportene har hver sine fritekstfelter i samme sesongobjekt.
+   Datoene og de stengte strekkene er felles og står utenfor begge listene. */
+const NIL_FELT = ['godt', 'utfordringer', 'slitasje', 'neste', 'kontakt', 'faseNote'];
+const SF_FELT = ['sfGodt', 'sfUtfordringer', 'sfBemanning', 'sfNeste'];
 let lagreTimer = null;
 function planleggLagring() {
   clearTimeout(lagreTimer);
@@ -867,6 +1875,13 @@ async function lagreTekst() {
   const d = {};
   document.querySelectorAll('.skriv[data-felt]').forEach(e => { const v = e.textContent.trim(); if (v) d[e.dataset.felt] = v; });
   document.querySelectorAll('[data-overstyr]').forEach(e => { if (e.value) d[e.dataset.overstyr] = e.value; });
+  // Fritekstfeltene står bare på den rapporten som er tegnet akkurat nå. Den
+  // andre rapportens felter må bæres med, ellers sletter et mottakerbytte dem.
+  // Et felt som hører til DENNE rapporten og er tømt, skal derimot bli borte.
+  const andre = document.getElementById('v-type').value === 'sf' ? NIL_FELT : SF_FELT;
+  const gammel = (GRUNNLAG.sesongrapport || {})[VALGT] || {};
+  andre.forEach(k => { if (gammel[k] != null && !(k in d)) d[k] = gammel[k]; });
+  if (STENGT.length) d.stengt = STENGT;
   try {
     await api({ action: 'lagreSesongrapport', sesong: VALGT, data: d });
     GRUNNLAG.sesongrapport = GRUNNLAG.sesongrapport || {};
@@ -878,16 +1893,15 @@ function status(t) { document.getElementById('v-status').textContent = t; }
 
 function koble() {
   document.querySelectorAll('.skriv[data-felt]').forEach(e => e.addEventListener('input', planleggLagring));
-  document.querySelectorAll('[data-overstyr]').forEach(e => e.addEventListener('change', () => { lagreTekst(); tegn(); }));
   const tips = document.getElementById('tips');
-  document.querySelectorAll('.dag[data-n]').forEach(c => {
+  document.querySelectorAll('#rapport .dag[data-n]').forEach(c => {
     c.addEventListener('mouseenter', () => {
-      const n = c.dataset.n, sn = VALGT_B.snoPa(n), k = VALGT_B.tl[n];
+      const n = c.dataset.n, sn = VALGT_B.snoPa(n), k = TIPSDAG(n);
       let h = '<b>' + norsk(n) + '</b><div class="r">Snøfall: ' + (sn ? nb(Math.round(sn * 10) / 10) + ' cm' : 'ingen') + '</div>';
       if (k) {
         const d = [];
-        if (k.nil) d.push(k.nil + ' tur' + (k.nil > 1 ? 'er' : '') + ' i nærområdet');
-        if (k.marka) d.push(k.marka + ' tur' + (k.marka > 1 ? 'er' : '') + ' i marka');
+        if (k.nil) d.push(k.nil + ' økt' + (k.nil > 1 ? 'er' : '') + ' i nærområdet');
+        if (k.marka) d.push(k.marka + ' økt' + (k.marka > 1 ? 'er' : '') + ' i marka');
         h += '<div>' + d.join('<br>') + '</div><div class="r">' + ({ nysno: 'Nysnøkjøring', etterarbeid: 'Etterarbeid', vedlikehold: 'Vedlikehold' })[VALGT_B.merkelapp(n)] + '</div>';
       } else h += '<div class="r">Ingen kjøring</div>';
       tips.innerHTML = h; tips.style.opacity = 1;
@@ -902,15 +1916,46 @@ function koble() {
 
 /* ── Oppstart ─────────────────────────────────────────── */
 let VALGT_B = null;
+/* De to rapportene lagrer døgnene i hver sin form. Verktøytipset spør hit,
+   så kalenderen oppfører seg likt uansett hvilken rapport som er tegnet. */
+let TIPSDAG = () => null;
+
 function tegn() {
   const terskel = parseFloat(document.getElementById('v-terskel').value) || 0;
   const medFeil = document.getElementById('v-feil').checked;
+  const type = document.getElementById('v-type').value;
   VALGT = document.getElementById('v-sesong').value;
-  VALGT_B = beregn(GRUNNLAG, VALGT, terskel, medFeil);
-  document.getElementById('rapport').innerHTML = tegnRapport(VALGT_B);
+
+  // Stengte strekk hentes fra sesongen når sesongen byttes – men ikke når
+  // panelet selv har endret dem og ber om ny opptegning. Da er STENGT fasit.
+  if (STENGT_SESONG !== VALGT) {
+    const lagret = ((GRUNNLAG.sesongrapport || {})[VALGT] || {}).stengt;
+    STENGT = Array.isArray(lagret) ? JSON.parse(JSON.stringify(lagret)) : [];
+    STENGT_SESONG = VALGT;
+  }
+
+  let utledet;
+  if (type === 'sf') {
+    VALGT_B = beregnSF(GRUNNLAG, VALGT, terskel);
+    // Panelet er fasit for stengte strekk, ikke det som sist rakk å bli lagret.
+    // Uten dette ville rutenettet henge ett klikk etter avkryssingen.
+    VALGT_B.stengt = STENGT;
+    document.getElementById('rapport').innerHTML = tegnSF(VALGT_B, GRUNNLAG);
+    TIPSDAG = n => {
+      const oo = VALGT_B.perDag && VALGT_B.perDag[n];
+      return oo ? { nil: oo.filter(o => o.nil).length, marka: oo.filter(o => !o.nil).length } : null;
+    };
+    utledet = VALGT_B.utledet || { kunstsno: null, naturlig: null, marka: null };
+    status(VALGT_B.tom ? 'Ingen økter registrert i denne sesongen' : '');
+  } else {
+    VALGT_B = beregn(GRUNNLAG, VALGT, terskel, medFeil);
+    document.getElementById('rapport').innerHTML = tegnRapport(VALGT_B);
+    TIPSDAG = n => VALGT_B.tl[n] || null;
+    utledet = VALGT_B.faser;
+    status(VALGT < FORSTE_EKTE_SESONG ? 'Importert sesong – vises alene, uten sammenligning' : '');
+  }
   koble();
-  if (VALGT < FORSTE_EKTE_SESONG)
-    status('Importert sesong – vises alene, uten sammenligning');
+  tegnPanel(utledet);
 }
 async function start() {
   try {
@@ -940,6 +1985,7 @@ function etterGrunnlag() {
   document.getElementById('laster').style.display = 'none';
   document.getElementById('verktoy').style.display = 'flex';
   sel.addEventListener('change', tegn);
+  document.getElementById('v-type').addEventListener('change', tegn);
   document.getElementById('v-terskel').addEventListener('change', tegn);
   document.getElementById('v-feil').addEventListener('change', tegn);
   document.getElementById('v-generer').addEventListener('click', async () => {
