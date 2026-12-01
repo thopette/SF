@@ -377,7 +377,7 @@ u.o-naer{background:var(--naer)} u.o-marka{background:var(--marka)}
 
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzFc0f_-zb3VHWSn424MS3MTjgDO0eU-YyV89lC79ZkdIDQnkxrEQD5bZAy9rZV2EV7A/exec';
-const PIN = '1234';
+const PIN = '1883';
 // Sesongene før denne er importert fra forrige system og brukes ikke i
 // sammenligninger. Historikken kommer tilbake av seg selv når det finnes
 // flere sesonger ført i den nye kjøreboka.
@@ -1776,12 +1776,12 @@ function tegnSF(b, g) {
    Alt lagres som felt på sesongen – ingen nye kolonner, ingen ny deploy. */
 let STENGT = [], STENGT_SESONG = null;
 
-/* En ny stenging settes til hele sesongen: 1. oktober til 1. mai. Det er den
-   vanlige situasjonen – en tømmerdrift varer sjelden bare noen uker – og
-   datoene kan strammes inn i feltene når de faktisk er kjent. */
+/* En ny stenging settes til hele sesongen: 1. oktober til 1. mai, med
+   tømmerdrift som årsak. Det er den vanlige situasjonen, og alt tre kan
+   endres i feltene når det faktisk er noe annet. */
 function stengtStandard(sesong) {
   const y = parseInt(sesong.slice(0, 4), 10);
-  return { fra: y + '-10-01', til: (y + 1) + '-05-01' };
+  return { fra: y + '-10-01', til: (y + 1) + '-05-01', grunn: 'Tømmerdrift' };
 }
 
 function stengtIndeks(loype, avstikker) {
