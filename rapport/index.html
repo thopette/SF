@@ -1776,12 +1776,24 @@ function tegnSF(b, g) {
    Alt lagres som felt på sesongen – ingen nye kolonner, ingen ny deploy. */
 let STENGT = [], STENGT_SESONG = null;
 
+/* En ny stenging settes til hele sesongen: 1. oktober til 1. mai. Det er den
+   vanlige situasjonen – en tømmerdrift varer sjelden bare noen uker – og
+   datoene kan strammes inn i feltene når de faktisk er kjent. */
+function stengtStandard(sesong) {
+  const y = parseInt(sesong.slice(0, 4), 10);
+  return { fra: y + '-10-01', til: (y + 1) + '-05-01' };
+}
+
 function stengtIndeks(loype, avstikker) {
   return STENGT.findIndex(x => x.loype === loype && (x.avstikker || '') === (avstikker || ''));
 }
 
 function tegnPanel(utledet) {
   const loyper = (GRUNNLAG.loyper || []);
+  // Kalenderen sperres til sesongen, så en tastefeil i årstallet ikke
+  // blir stående stille og skyve stengingen ut av rutenettet.
+  const sp = sesongSpenn(VALGT);
+  const gr = ' min="' + sp.fra + '" max="' + sp.til + '"';
   let liste = loyper.map(l => {
     const hel = stengtIndeks(l.navn, '') >= 0;
     const av = l.avstikkere || [];
@@ -1802,8 +1814,8 @@ function tegnPanel(utledet) {
       return '<div class="vg-detalj" data-lp="' + esc(l.navn) + '" data-av="' + esc(x.avstikker || '') + '">'
         + '<label style="justify-content:flex-end;padding-bottom:1mm">' + merk + '</label>'
         + '<label>Årsak<input data-sfelt="grunn" value="' + esc(x.grunn || '') + '" placeholder="f.eks. tømmerdrift"></label>'
-        + '<label>Fra<input type="date" data-sfelt="fra" value="' + esc(x.fra || '') + '"></label>'
-        + '<label>Til<input type="date" data-sfelt="til" value="' + esc(x.til || '') + '"></label></div>';
+        + '<label>Fra<input type="date" data-sfelt="fra"' + gr + ' value="' + esc(x.fra || '') + '"></label>'
+        + '<label>Til<input type="date" data-sfelt="til"' + gr + ' value="' + esc(x.til || '') + '"></label></div>';
     }).join('');
 
     return '<div class="vg-rad' + (paa ? ' på' : '') + '">'
@@ -1859,7 +1871,8 @@ function koblePanel() {
       const lp = e.dataset.lp, av = e.dataset.av || '';
       const i = stengtIndeks(lp, av);
       if (i >= 0) STENGT.splice(i, 1);
-      else STENGT.push(av ? { loype: lp, avstikker: av } : { loype: lp });
+      else STENGT.push(Object.assign({ loype: lp }, av ? { avstikker: av } : {},
+        stengtStandard(VALGT)));
       speilPanel();
       lagreTekst();
       tegn();
@@ -1873,8 +1886,40 @@ function koblePanel() {
       const v = e.value.trim();
       if (v) STENGT[i][e.dataset.sfelt] = v; else delete STENGT[i][e.dataset.sfelt];
     };
-    e.addEventListener('input', () => { skriv(); speilPanel(); planleggLagring(); });
-    e.addEventListener('change', () => { skriv(); speilPanel(); lagreTekst(); tegn(); });
+    /* To måter å få en stenging til å forsvinne stille fra rutenettet på:
+       et feiltastet årstall, og en til-dato før fra-datoen. Begge rettes
+       synlig i feltet i stedet for å bli lagret som de står. */
+    const klamp = () => {
+      if (e.type !== 'date' || !e.value) return '';
+      const sp = sesongSpenn(VALGT);
+      let v = e.value, grunn = '';
+      if (v < sp.fra) { v = sp.fra; grunn = 'utenfor sesongen'; }
+      else if (v > sp.til) { v = sp.til; grunn = 'utenfor sesongen'; }
+      const erFra = e.dataset.sfelt === 'fra';
+      const annen = rad.querySelector('[data-sfelt="' + (erFra ? 'til' : 'fra') + '"]');
+      const a = annen && annen.value;
+      if (a) {
+        if (erFra && v > a) { v = a; grunn = 'etter til-datoen'; }
+        else if (!erFra && v < a) { v = a; grunn = 'før fra-datoen'; }
+      }
+      if (v === e.value) return '';
+      e.value = v;
+      return 'Datoen lå ' + grunn + ' og ble satt til ' + norsk(v);
+    };
+    e.addEventListener('input', () => {
+      skriv(); speilPanel();
+      // Datofelt lagres først på change. En halvskrevet dato skal ikke lagres,
+      // og en forsinket lagring ville overskrevet meldingen fra klampingen.
+      if (e.type !== 'date') planleggLagring();
+    });
+    e.addEventListener('change', async () => {
+      const melding = klamp();
+      skriv(); speilPanel();
+      await lagreTekst();
+      tegn();
+      // Meldingen kommer sist: lagreTekst skriver «Lagret» i samme felt.
+      if (melding) status(melding);
+    });
   });
   document.querySelectorAll('#panel [data-overstyr]').forEach(e =>
     e.addEventListener('change', () => { speilPanel(); lagreTekst(); tegn(); }));
